@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interaction Lab — hover cards</title>
+<meta name="description" content="Exploration: playful product-card hover interactions for project cards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('db-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* ================= Interaction Lab (hover) ================= */
+  body { overflow-x: clip; }
+
+  .lab-back {
+    position: fixed; top: 20px; left: 20px; z-index: 90;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 9px 15px; font-size: 0.8rem; font-weight: 600; text-decoration: none;
+    backdrop-filter: blur(8px); transition: border-color 0.2s ease;
+  }
+  .lab-back:hover { border-color: var(--accent); }
+  .lab-back--two { left: auto; right: 100px; }
+  @media (max-width: 640px) { .lab-back--two { top: 64px; right: 14px; } }
+
+  .lab-intro { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-top: 14vh; }
+  .lab-intro h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.03; max-width: 18ch; }
+  .lab-intro h1 em { font-style: normal; color: var(--accent); }
+  .lab-intro p { margin-top: 22px; color: var(--muted); max-width: 56ch; font-size: clamp(1rem, 2vw, 1.15rem); }
+
+  .variant-tag {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    font-size: 0.73rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  }
+  .variant-tag::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px); padding: 8vh 0 6vh; }
+  @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+  .cardcell p.caption { margin-top: 14px; color: var(--faint); font-size: 0.85rem; max-width: 46ch; }
+
+  /* ---------- Shared card chassis ---------- */
+  .pcard {
+    position: relative; display: block; width: 100%; text-align: left; font: inherit;
+    border: 1px solid var(--border); border-radius: 22px; background: var(--surface);
+    padding: 0; cursor: pointer; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .pcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .pcard__stage { position: relative; height: clamp(240px, 30vh, 320px); overflow: hidden; display: grid; place-items: center; }
+  .pcard__art {
+    position: relative; z-index: 2; height: 78%; width: auto; aspect-ratio: 9 / 16; border-radius: 18px;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55); will-change: transform;
+  }
+  .pcard__meta { position: relative; z-index: 3; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 22px 20px; border-top: 1px solid var(--border); background: var(--surface); }
+  .pcard__meta h3 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 800; letter-spacing: -0.02em; }
+  .pcard__meta span { color: var(--faint); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+  /* K1 · colour flood behind the art */
+  .pcard__flood {
+    position: absolute; z-index: 1; left: 50%; top: 50%; width: 150%; aspect-ratio: 1;
+    border-radius: 50%; background: var(--accent);
+    transform: translate(-50%, -50%) scale(0); will-change: transform;
+  }
+  .pcard__arrow {
+    position: absolute; right: 16px; top: 16px; z-index: 3;
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    opacity: 0; transform: translateY(-6px); will-change: transform, opacity;
+  }
+
+  /* K2 · screen peek + sticker */
+  .pcard__art--b { position: absolute; z-index: 2; opacity: 0; }
+  .pcard__sticker {
+    position: absolute; z-index: 3; right: 12%; top: 14%;
+    background: var(--accent); color: var(--on-accent);
+    font-weight: 800; font-size: 0.85rem; letter-spacing: -0.01em;
+    padding: 9px 14px; border-radius: 999px; rotate: 8deg;
+    box-shadow: 0 10px 24px -10px var(--accent);
+    opacity: 0; transform: scale(0); will-change: transform, opacity;
+  }
+  html:not(.anim) .pcard__sticker { opacity: 1; transform: none; }
+
+  /* K3 · cursor parallax + shine */
+  .pcard__num {
+    position: absolute; z-index: 1; right: 6%; bottom: -4%;
+    font-size: clamp(5rem, 12vw, 9rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+    color: color-mix(in srgb, var(--text) 9%, transparent); will-change: transform;
+  }
+  .pcard__shine {
+    position: absolute; z-index: 4; top: -20%; bottom: -20%; left: -30%; width: 34%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    transform: translateX(0) rotate(8deg); pointer-events: none; will-change: transform;
+  }
+
+  /* K4 · marquee reveal + wiggle */
+  .pcard__ticker {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; overflow: hidden;
+    background: var(--accent); color: var(--on-accent);
+    transform: translateY(101%); will-change: transform;
+  }
+  .pcard__tickertrack { display: flex; gap: 28px; width: max-content; padding: 9px 0; white-space: nowrap; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pcard__tickertrack span { display: inline-block; }
+
+  /* ---------- Playful buttons ---------- */
+  .btnlab { padding: 4vh 0 14vh; }
+  .btnlab__row { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 26px; }
+  .rollbtn {
+    position: relative; display: inline-flex; overflow: hidden;
+    background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent);
+    border-radius: 999px; padding: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem;
+  }
+  .rollbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .rollbtn__inner { position: relative; display: block; padding: 15px 26px; will-change: transform; }
+  .rollbtn__alt { position: absolute; inset: 0; display: grid; place-items: center; transform: translateY(100%); }
+  .magbtn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 15px 26px; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem;
+    will-change: transform; transition: border-color 0.25s ease;
+  }
+  .magbtn:hover { border-color: var(--accent); }
+  .magbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .magbtn .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+  .lab-end { text-align: center; padding: 6vh 0 16vh; }
+  .lab-end p { color: var(--muted); max-width: 54ch; margin: 12px auto 0; }
+  .lab-end h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; }
+  .lab-end h2 em { font-style: normal; color: var(--accent); }
+  .lab-end a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+  <a class="lab-back" href="index.html">← Timeline</a>
+  <a class="lab-back lab-back--two" href="explore-scroll.html">Scroll Labs</a>
+
+  <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="true" aria-label="Toggle dark mode">
+    <span class="theme-toggle__track" aria-hidden="true">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="theme-toggle__knob"></span>
+    </span>
+  </button>
+
+  <header class="lab-intro wrap">
+    <span class="kicker">Interaction Lab · hover</span>
+    <h1>Project cards with <em>personality.</em></h1>
+    <p>Four takes on the springy product-card hover (à la Bucks Sauce), adapted to project cards — plus two playful button treatments. Mouse over each card; every effect also fires on keyboard focus.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="cards">
+      <!-- K1 · Colour flood + springy tilt -->
+      <div class="cardcell">
+        <span class="variant-tag">K1 · Flood &amp; tilt</span>
+        <button class="pcard" type="button" data-fx="flood" aria-label="Nando's project card — colour flood and tilt demo">
+          <span class="pcard__stage">
+            <span class="pcard__flood" aria-hidden="true"></span>
+            <span class="pcard__art art art--a" aria-hidden="true"></span>
+            <span class="pcard__arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="pcard__meta"><h3>Nando's</h3><span>Consumer app</span></span>
+        </button>
+        <p class="caption">Accent floods in behind the artwork; the screen tilts and lifts with a springy ease. The closest cousin to the Bucks Sauce card.</p>
+      </div>
+
+      <!-- K2 · Screen peek + sticker pop -->
+      <div class="cardcell">
+        <span class="variant-tag">K2 · Peek &amp; sticker</span>
+        <button class="pcard" type="button" data-fx="peek" aria-label="Nando's project card — screen swap and sticker demo">
+          <span class="pcard__stage">
+            <span class="pcard__art art art--b" aria-hidden="true"></span>
+            <span class="pcard__art pcard__art--b art art--e" aria-hidden="true"></span>
+            <span class="pcard__sticker">2.2 → 4.8 ★</span>
+          </span>
+          <span class="pcard__meta"><h3>Priority Pass</h3><span>Travel</span></span>
+        </button>
+        <p class="caption">The artwork swaps to a second screen and a proof-point sticker pops in — a way to smuggle impact metrics into a hover.</p>
+      </div>
+
+      <!-- K3 · Cursor parallax + magnetic -->
+      <div class="cardcell">
+        <span class="variant-tag">K3 · Magnetic parallax</span>
+        <button class="pcard" type="button" data-fx="parallax" aria-label="Gluten Free Scanner project card — magnetic parallax demo">
+          <span class="pcard__stage">
+            <span class="pcard__num" aria-hidden="true">03</span>
+            <span class="pcard__art art art--c" aria-hidden="true"></span>
+            <span class="pcard__shine" aria-hidden="true"></span>
+          </span>
+          <span class="pcard__meta"><h3>Gluten Free Scanner</h3><span>Founder · 0→1</span></span>
+        </button>
+        <p class="caption">The card leans toward your cursor; artwork and numeral drift in counter-parallax and a shine sweeps through. Quieter, more premium.</p>
+      </div>
+
+      <!-- K4 · Marquee reveal + wiggle -->
+      <div class="cardcell">
+        <span class="variant-tag">K4 · Ticker &amp; wiggle</span>
+        <button class="pcard" type="button" data-fx="ticker" aria-label="Hastings Direct project card — marquee reveal demo">
+          <span class="pcard__stage">
+            <span class="pcard__art art art--d" aria-hidden="true"></span>
+            <span class="pcard__ticker" aria-hidden="true">
+              <span class="pcard__tickertrack">
+                <span>Funded by the CEO · Motion-first · Mid-term journeys ·&nbsp;</span>
+                <span>Funded by the CEO · Motion-first · Mid-term journeys ·&nbsp;</span>
+              </span>
+            </span>
+          </span>
+          <span class="pcard__meta"><h3>Hastings Direct</h3><span>Insurance</span></span>
+        </button>
+        <p class="caption">A looping ticker slides up from the base while the artwork gives a little wiggle — the most Bucks-Sauce-flavoured of the four.</p>
+      </div>
+    </div>
+
+    <!-- Playful buttons -->
+    <section class="btnlab">
+      <span class="variant-tag">Bonus · Buttons</span>
+      <h2 style="font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em;">Buttons that flirt back</h2>
+      <div class="btnlab__row">
+        <button class="rollbtn" type="button">
+          <span class="rollbtn__inner" aria-hidden="true">Let's chat<span class="rollbtn__alt">Go on then →</span></span>
+          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Let's chat</span>
+        </button>
+        <button class="magbtn" type="button"><span class="dot" aria-hidden="true"></span>Magnetic button</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-end wrap">
+    <h2>Which card gets the <em>callback?</em></h2>
+    <p>These compose with the scroll grammars — e.g. K1 cards inside the horizontal gallery, K2's sticker as the impact hook. Labs: <a href="explore-scroll.html">A–E</a> · <a href="explore-scroll-2.html">F–J</a>.</p>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+/* ---------- Theme toggle ---------- */
+(function theme() {
+  const btn = document.getElementById('themeToggle');
+  const sync = () => btn.setAttribute('aria-checked', String(document.documentElement.getAttribute('data-theme') !== 'light'));
+  sync();
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('db-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+
+/* ---------- Motion ---------- */
+window.addEventListener('load', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !window.gsap) {
+    document.documentElement.classList.remove('anim');
+    return; // cards stay plain but fully usable
+  }
+
+  // Smooth scroll for consistency with the other labs
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Hover in/out helper: fires on mouse AND keyboard focus. On touch devices
+     (no hover) we skip mouse wiring; focus still triggers the effect. */
+  const bindHover = (el, onIn, onOut) => {
+    if (fine) {
+      el.addEventListener('mouseenter', onIn);
+      el.addEventListener('mouseleave', onOut);
+    }
+    el.addEventListener('focusin', onIn);
+    el.addEventListener('focusout', onOut);
+  };
+
+  // Small press feedback on every card (it's a lab — no navigation yet)
+  document.querySelectorAll('.pcard').forEach(card => {
+    card.addEventListener('click', () => {
+      gsap.fromTo(card, { scale: 0.985 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
+    });
+  });
+
+  /* ----- K1 · Colour flood + springy tilt ----- */
+  {
+    const card = document.querySelector('[data-fx="flood"]');
+    const art = card.querySelector('.pcard__art');
+    const flood = card.querySelector('.pcard__flood');
+    const arrow = card.querySelector('.pcard__arrow');
+    const tl = gsap.timeline({ paused: true })
+      .to(flood, { scale: 1, duration: 0.55, ease: 'power3.out' }, 0)
+      .to(art, { rotation: -7, y: -12, scale: 1.04, duration: 0.9, ease: 'elastic.out(1, 0.45)' }, 0)
+      .to(arrow, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.08);
+    bindHover(card, () => tl.play(), () => tl.reverse());
+  }
+
+  /* ----- K2 · Screen peek + sticker pop ----- */
+  {
+    const card = document.querySelector('[data-fx="peek"]');
+    const artA = card.querySelector('.pcard__art:not(.pcard__art--b)');
+    const artB = card.querySelector('.pcard__art--b');
+    const sticker = card.querySelector('.pcard__sticker');
+    const tl = gsap.timeline({ paused: true })
+      .to(artA, { opacity: 0, scale: 0.96, duration: 0.35, ease: 'power2.inOut' }, 0)
+      .fromTo(artB, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 0.05)
+      .to(sticker, { opacity: 1, scale: 1, rotation: -4, duration: 0.55, ease: 'back.out(2.4)' }, 0.15);
+    bindHover(card, () => tl.play(), () => tl.reverse());
+  }
+
+  /* ----- K3 · Cursor parallax + magnetic (pointer devices only) ----- */
+  {
+    const card = document.querySelector('[data-fx="parallax"]');
+    const art = card.querySelector('.pcard__art');
+    const num = card.querySelector('.pcard__num');
+    const shine = card.querySelector('.pcard__shine');
+    const sweep = () => gsap.fromTo(shine, { xPercent: 0 }, { xPercent: 480, duration: 0.9, ease: 'power2.inOut' });
+    if (fine) {
+      const qCard = { x: gsap.quickTo(card, 'x', { duration: 0.4, ease: 'power3' }), y: gsap.quickTo(card, 'y', { duration: 0.4, ease: 'power3' }) };
+      const qArt = { x: gsap.quickTo(art, 'x', { duration: 0.5, ease: 'power3' }), y: gsap.quickTo(art, 'y', { duration: 0.5, ease: 'power3' }) };
+      const qNum = { x: gsap.quickTo(num, 'x', { duration: 0.6, ease: 'power3' }), y: gsap.quickTo(num, 'y', { duration: 0.6, ease: 'power3' }) };
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);   // -1 .. 1
+        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        qCard.x(dx * 6); qCard.y(dy * 6);
+        qArt.x(dx * 10); qArt.y(dy * 8);
+        qNum.x(dx * -14); qNum.y(dy * -10);
+      });
+      card.addEventListener('mouseenter', sweep);
+      card.addEventListener('mouseleave', () => {
+        qCard.x(0); qCard.y(0); qArt.x(0); qArt.y(0); qNum.x(0); qNum.y(0);
+      });
+    }
+    card.addEventListener('focusin', sweep);
+  }
+
+  /* ----- K4 · Marquee reveal + wiggle ----- */
+  {
+    const card = document.querySelector('[data-fx="ticker"]');
+    const art = card.querySelector('.pcard__art');
+    const ticker = card.querySelector('.pcard__ticker');
+    const track = card.querySelector('.pcard__tickertrack');
+    const half = () => track.scrollWidth / 2;
+    const drift = gsap.to(track, {
+      x: () => -half(), duration: 9, ease: 'none', repeat: -1, paused: true,
+      modifiers: { x: gsap.utils.unitize(x => parseFloat(x) % half()) }
+    });
+    const tl = gsap.timeline({ paused: true, onStart: () => drift.play(), onReverseComplete: () => drift.pause() })
+      .to(ticker, { yPercent: -101, duration: 0.4, ease: 'power3.out' }, 0)
+      .to(art, { rotation: 3, duration: 0.14, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0)
+      .to(art, { rotation: 0, duration: 0.2, ease: 'sine.out' }, '>');
+    bindHover(card, () => tl.play(), () => tl.reverse());
+  }
+
+  /* ----- Rolling-label button ----- */
+  {
+    const btn = document.querySelector('.rollbtn');
+    const inner = btn.querySelector('.rollbtn__inner');
+    // The alt label keeps its CSS +100% offset and simply travels with inner — never
+    // tween it, or GSAP's transform would overwrite that offset and the labels overlap.
+    const tl = gsap.timeline({ paused: true })
+      .to(inner, { yPercent: -100, duration: 0.35, ease: 'power3.inOut' }, 0);
+    bindHover(btn, () => tl.play(), () => tl.reverse());
+  }
+
+  /* ----- Magnetic button (pointer devices only) ----- */
+  {
+    const btn = document.querySelector('.magbtn');
+    if (fine) {
+      const qx = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3' });
+      const qy = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3' });
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        qx((e.clientX - (r.left + r.width / 2)) * 0.35);
+        qy((e.clientY - (r.top + r.height / 2)) * 0.45);
+      });
+      btn.addEventListener('mouseleave', () => { qx(0); qy(0); });
+    }
+  }
+});
+</script>
+</body>
+</html>
