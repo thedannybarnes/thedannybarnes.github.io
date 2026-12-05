@@ -60,6 +60,10 @@
   }
   .intro p { margin-top: 24px; color: var(--mid); max-width: 52ch; font-size: clamp(0.98rem, 1.6vw, 1.1rem); }
 
+  /* ---------- Working film ---------- */
+  .film { padding: 0 0 64px; }
+  .film video { width: 100%; display: block; border: 1px solid var(--hairline); filter: grayscale(1) contrast(1.02); }
+
   /* ---------- Sticky year ---------- */
   .hud { position: sticky; top: 0; z-index: 50; pointer-events: none; }
   .hud__inner { max-width: 980px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: baseline; gap: 16px; }
@@ -111,6 +115,12 @@
     <h1 class="reveal">I'm a visually-led and strategically minded product designer, and I'm currently redoing my website.</h1>
     <p class="reveal">In the meantime, scroll to see my CV.</p>
   </header>
+
+  <figure class="film wrap reveal" aria-label="Timelapse of Danny at work in his studio">
+    <video muted loop playsinline preload="metadata" poster="assets/working-poster.jpg">
+      <source src="assets/working-loop.mp4" type="video/mp4" />
+    </video>
+  </figure>
 
   <div class="hud" id="hud" aria-hidden="true">
     <div class="hud__inner">
@@ -321,6 +331,14 @@ window.addEventListener('load', () => {
   });
 
   gsap.to('.intro .reveal', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
+
+  // The working film: plays only when motion is welcome; reveals on approach
+  const film = document.querySelector('.film video');
+  if (film) { film.play().catch(() => {}); }
+  gsap.to('.film', {
+    opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: '.film', start: 'top 85%' }
+  });
 
   const hud = document.getElementById('hud');
   const hudYear = document.getElementById('hudYear');
