@@ -91,9 +91,13 @@
   .entry__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
   .entry__year { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .entry__dates { font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .entry__mark { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-height: 30px; }
+  .entry__mark img { height: 22px; width: auto; filter: grayscale(1); }
+  .entry__mark img.is-tile { height: 30px; border-radius: 6px; }
+  @media (prefers-color-scheme: dark) { .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); } }
+  .entry__logotype { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .entry__mark .now { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
   .entry__role { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; margin-top: 8px; }
-  .entry__company { color: var(--mid); font-weight: 500; margin-top: 2px; }
-  .entry__company .now { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); margin-left: 8px; }
   .entry__impact { margin-top: 14px; font-weight: 600; max-width: 56ch; }
   .entry__list { margin-top: 12px; padding-left: 18px; color: var(--mid); display: grid; gap: 5px; font-size: 0.93rem; max-width: 60ch; }
   .entry__tags { margin-top: 14px; color: var(--soft); font-size: 0.8rem; }
@@ -151,7 +155,7 @@
 const ROLES = [
   {
     year: "2014", dates: "Dec 2014 — Apr 2018",
-    role: "Visual Designer", company: "Tesco Pay+",
+    role: "Visual Designer", company: "Tesco Pay+", logo: "assets/logos/tesco.svg",
     impact: "Led the complete rebrand from PayQwiq to Tesco Pay+.",
     points: [
       "Designed new features and UI patterns for a fast-growing mobile user base.",
@@ -192,7 +196,7 @@ const ROLES = [
   },
   {
     year: "2020", dates: "Jun 2020 — Mar 2021",
-    role: "Product Design Lead", company: "Hastings Direct Insurance",
+    role: "Product Design Lead", company: "Hastings Direct Insurance", logo: "assets/logos/hastings.svg",
     impact: "A future-facing proposition presented to the CEO — and it secured funding.",
     points: [
       "Led design in a newly formed CX Hub supporting an app-first strategy.",
@@ -203,7 +207,7 @@ const ROLES = [
   },
   {
     year: "2021", dates: "Mar 2021 — May 2023",
-    role: "Product Design Lead — App", company: "Nando's",
+    role: "Product Design Lead — App", company: "Nando's", logo: "assets/logos/nandos.svg",
     impact: "Raised the app's App Store rating from 2.2 to 4.8 as lead designer.",
     points: [
       "Refreshed the home screen and settings, modernising the core app experience.",
@@ -245,7 +249,7 @@ const ROLES = [
   },
   {
     year: "2025", dates: "Nov 2025 — Jan 2026",
-    role: "Co-founder & Product Designer", company: "Gluten Free Scanner",
+    role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true,
     impact: "Co-founded and designed a consumer app from concept through MVP to live.",
     points: [
       "Sole designer owning UX, UI, interaction design, motion principles and the design system.",
@@ -256,7 +260,7 @@ const ROLES = [
   },
   {
     year: "2026", dates: "Mar 2026 — Present",
-    role: "Product Designer", company: "Collinson Group", ongoing: true,
+    role: "Product Designer", company: "Collinson Group", logo: "assets/logos/prioritypass.svg", ongoing: true,
     impact: "Designing new features and the design system for Priority Pass — and prototyping where the app goes next.",
     points: [
       "Designing and shipping new features for the Priority Pass app.",
@@ -290,8 +294,13 @@ const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
         <span class="entry__year reveal">${r.year}</span>
         <time class="entry__dates reveal">${r.dates}</time>
       </div>
+      <div class="entry__mark reveal">
+        ${r.logo
+          ? `<img src="${r.logo}" alt="${r.company}"${r.logoTile ? ' class="is-tile"' : ''} loading="lazy" />`
+          : `<span class="entry__logotype">${r.company}</span>`}
+        ${r.ongoing ? '<span class="now">Current</span>' : ''}
+      </div>
       <h2 class="entry__role reveal">${r.role}</h2>
-      <p class="entry__company reveal">${r.company}${r.ongoing ? '<span class="now">Current</span>' : ''}</p>
       <p class="entry__impact reveal">${r.impact}</p>
       <ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>
       <p class="entry__tags reveal">${r.tags.join(' · ')}</p>`;
