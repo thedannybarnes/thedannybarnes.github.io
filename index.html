@@ -51,7 +51,6 @@
     letter-spacing: -0.015em; line-height: 1.16; max-width: 24ch;
   }
   .intro p { margin-top: 24px; color: var(--mid); max-width: 52ch; font-size: clamp(0.98rem, 1.6vw, 1.1rem); }
-  .cue { margin-top: 48px; color: var(--soft); font-size: 0.8rem; }
 
   /* ---------- Sticky year ---------- */
   .hud { position: sticky; top: 0; z-index: 50; pointer-events: none; }
@@ -89,10 +88,7 @@
 
   html.anim .reveal { opacity: 0; }
 
-  /* ---------- End ---------- */
-  .end { padding: 56px 0 110px; border-top: 1px solid var(--hairline); }
-  .end p:first-child { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.015em; }
-  .end p + p { margin-top: 10px; color: var(--mid); }
+  .timeline { padding-bottom: 110px; }
 
   @media (max-width: 640px) {
     .entry { padding-left: 36px; }
@@ -105,8 +101,7 @@
   <header class="intro wrap">
     <p class="name reveal">Danny Barnes</p>
     <h1 class="reveal">I'm a visually-led and strategically minded product designer, and I'm currently redoing my website.</h1>
-    <p class="reveal">While the new site takes shape, here's the work so far — role by role, newest first.</p>
-    <p class="cue reveal" aria-hidden="true">Scroll</p>
+    <p class="reveal">In the meantime, scroll to see my CV.</p>
   </header>
 
   <div class="hud" id="hud" aria-hidden="true">
@@ -125,11 +120,6 @@
       <!-- entries injected by script; content remains readable without JS via <noscript> -->
     </ol>
     <noscript><p style="padding: 24px 0; color: #55555a;">The interactive timeline needs JavaScript — the short version: a decade of product design across Nando's, Hastings Direct, MOO, Priority Pass and my own Gluten Free Scanner.</p></noscript>
-
-    <section class="end">
-      <p class="reveal">Where it all started.</p>
-      <p class="reveal">Tesco Pay+, 2014 — the first rebrand, and a habit of making things move ever since.</p>
-    </section>
   </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -348,10 +338,6 @@ window.addEventListener('load', () => {
     });
   });
 
-  gsap.to('.end .reveal', {
-    opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.end', start: 'top 85%' }
-  });
 });
 </script>
 </body>
