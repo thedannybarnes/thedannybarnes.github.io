@@ -17,6 +17,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script>
+  // Restore a chosen theme before paint (unset = follow the system).
+  try {
+    var t = localStorage.getItem('db-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
   // Pre-animation states apply only when motion is welcome (removed again if GSAP fails).
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('anim');
@@ -33,8 +38,9 @@
     --spine: #d8d8db;
     --ghost: #f0f0f1;
   }
+  html[data-theme="dark"] { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
+    html:not([data-theme="light"]) { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,6 +54,14 @@
   }
 
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left center; z-index: 100; }
+
+  .theme {
+    position: fixed; top: 18px; right: 22px; z-index: 90;
+    background: none; border: 0; padding: 6px 2px; cursor: pointer;
+    font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--soft);
+  }
+  .theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
@@ -94,7 +108,8 @@
   .entry__mark { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-height: 30px; }
   .entry__mark img { height: 22px; width: auto; filter: grayscale(1); }
   .entry__mark img.is-tile { height: 30px; border-radius: 6px; }
-  @media (prefers-color-scheme: dark) { .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); } }
+  html[data-theme="dark"] .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); } }
   .entry__logotype { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; }
   .entry__mark .now { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
   .entry__role { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; margin-top: 8px; }
@@ -113,6 +128,8 @@
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
+
+  <button class="theme" id="themeBtn" type="button">Dark</button>
 
   <header class="intro wrap">
     <p class="name reveal">Danny Barnes</p>
@@ -307,6 +324,26 @@ const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
     frag.appendChild(li);
   });
   tl.appendChild(frag);
+})();
+
+/* ---------- Theme toggle (plain text; works with or without JS motion) ---------- */
+(function theme() {
+  const btn = document.getElementById('themeBtn');
+  const effective = () =>
+    document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('db-theme', next); } catch (e) {}
+    sync();
+  });
 })();
 
 /* ---------- Motion ---------- */
