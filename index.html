@@ -4,53 +4,355 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Danny Barnes — Product Designer</title>
-<meta name="description" content="Danny Barnes is a London-based product designer. A new portfolio is on its way." />
+<meta name="description" content="Danny Barnes is a visually-led and strategically minded product designer. New site in progress — here's the work so far, year by year." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  // Pre-animation states apply only when motion is welcome (removed again if GSAP fails).
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+  }
+</script>
 <style>
+  /* Monochrome. Light by default, inverts automatically for dark-mode users. */
   :root {
-    --bg: #0b0b0f;
-    --text: #f4f4f7;
-    --muted: #9a9aa7;
-    --faint: #6a6a78;
-    --accent: #ff4d00;
+    --bg: #ffffff;
+    --ink: #111113;
+    --mid: #55555a;
+    --soft: #86868c;
+    --hairline: #e4e4e6;
+    --spine: #d8d8db;
+    --ghost: #f0f0f1;
   }
-  @media (prefers-color-scheme: light) {
-    :root { --bg: #f6f5f2; --text: #16161c; --muted: #5d5d68; --faint: #8c8c97; --accent: #d63a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   body {
-    min-height: 100svh; display: grid; place-items: center;
-    background: var(--bg); color: var(--text);
+    background: var(--bg); color: var(--ink);
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    -webkit-font-smoothing: antialiased; padding: 24px;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
-  main { max-width: 34rem; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 22px;
+
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left center; z-index: 100; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Intro ---------- */
+  .intro { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 48px; }
+  .intro .name { font-size: 1rem; font-weight: 700; margin-bottom: clamp(28px, 6vh, 56px); }
+  .intro h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.3rem); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.16; max-width: 24ch;
   }
-  .kicker::before { content: ""; width: 30px; height: 1px; background: var(--accent); }
-  h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
-  h1 em { font-style: normal; color: var(--accent); }
-  .role { margin-top: 10px; font-size: 1.05rem; font-weight: 600; color: var(--muted); }
-  .note { margin-top: 26px; color: var(--faint); line-height: 1.6; max-width: 30rem; }
-  .reveal { opacity: 0; transform: translateY(14px); animation: up 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) forwards; }
-  .reveal:nth-child(2) { animation-delay: 0.08s; }
-  .reveal:nth-child(3) { animation-delay: 0.16s; }
-  .reveal:nth-child(4) { animation-delay: 0.26s; }
-  @keyframes up { to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+  .intro p { margin-top: 24px; color: var(--mid); max-width: 52ch; font-size: clamp(0.98rem, 1.6vw, 1.1rem); }
+  .cue { margin-top: 48px; color: var(--soft); font-size: 0.8rem; }
+
+  /* ---------- Sticky year ---------- */
+  .hud { position: sticky; top: 0; z-index: 50; pointer-events: none; }
+  .hud__inner { max-width: 980px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: baseline; gap: 16px; }
+  .hud__year { font-size: clamp(2.2rem, 8vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ghost); font-variant-numeric: tabular-nums; transition: color 0.3s ease; }
+  .hud__meta { display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(4px); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .hud.is-active .hud__meta { opacity: 1; transform: none; }
+  .hud__company { font-weight: 600; font-size: 0.9rem; }
+  .hud__count { font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; list-style: none; padding: 32px 0 64px; }
+  .timeline__line { position: absolute; top: 0; bottom: 0; left: 8px; width: 1px; background: var(--spine); }
+  .timeline__progress { position: absolute; inset: 0; background: var(--ink); transform: scaleY(1); transform-origin: top center; }
+  html.anim .timeline__progress { transform: scaleY(0); }
+
+  .entry { position: relative; padding: 36px 0 36px 48px; border-top: 1px solid var(--hairline); }
+  .entry:first-of-type { border-top: 0; }
+  .entry__marker {
+    position: absolute; left: 3px; top: 44px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--ink); z-index: 2;
+    transition: background 0.3s ease;
+  }
+  .entry.is-active .entry__marker { background: var(--ink); }
+
+  .entry__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .entry__year { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .entry__dates { font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .entry__role { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; margin-top: 8px; }
+  .entry__company { color: var(--mid); font-weight: 500; margin-top: 2px; }
+  .entry__company .now { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); margin-left: 8px; }
+  .entry__impact { margin-top: 14px; font-weight: 600; max-width: 56ch; }
+  .entry__list { margin-top: 12px; padding-left: 18px; color: var(--mid); display: grid; gap: 5px; font-size: 0.93rem; max-width: 60ch; }
+  .entry__tags { margin-top: 14px; color: var(--soft); font-size: 0.8rem; }
+
+  html.anim .reveal { opacity: 0; }
+
+  /* ---------- End ---------- */
+  .end { padding: 56px 0 110px; border-top: 1px solid var(--hairline); }
+  .end p:first-child { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.015em; }
+  .end p + p { margin-top: 10px; color: var(--mid); }
+
+  @media (max-width: 640px) {
+    .entry { padding-left: 36px; }
+  }
 </style>
 </head>
 <body>
-  <main>
-    <span class="kicker reveal">Danny Barnes</span>
-    <h1 class="reveal">Designing things <em>that move.</em></h1>
-    <p class="role reveal">Product Designer — London</p>
-    <p class="note reveal">A new portfolio is being built right here. The full thing — case studies, experiments and all — lands soon.</p>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="intro wrap">
+    <p class="name reveal">Danny Barnes</p>
+    <h1 class="reveal">I'm a visually-led and strategically minded product designer, and I'm currently redoing my website.</h1>
+    <p class="reveal">While the new site takes shape, here's the work so far — role by role, newest first.</p>
+    <p class="cue reveal" aria-hidden="true">Scroll</p>
+  </header>
+
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud__inner">
+      <div class="hud__year" id="hudYear">2026</div>
+      <div class="hud__meta">
+        <div class="hud__company" id="hudCompany"></div>
+        <div class="hud__count" id="hudCount"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <ol class="timeline" id="timeline" aria-label="Career timeline">
+      <div class="timeline__line" aria-hidden="true"><div class="timeline__progress"></div></div>
+      <!-- entries injected by script; content remains readable without JS via <noscript> -->
+    </ol>
+    <noscript><p style="padding: 24px 0; color: #55555a;">The interactive timeline needs JavaScript — the short version: a decade of product design across Nando's, Hastings Direct, MOO, Priority Pass and my own Gluten Free Scanner.</p></noscript>
+
+    <section class="end">
+      <p class="reveal">Where it all started.</p>
+      <p class="reveal">Tesco Pay+, 2014 — the first rebrand, and a habit of making things move ever since.</p>
+    </section>
   </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+/* =========================================================================
+   WORK HISTORY — keep oldest -> newest; display derives newest-first by
+   end date (ongoing roles float to the top).
+   ========================================================================= */
+const ROLES = [
+  {
+    year: "2014", dates: "Dec 2014 — Apr 2018",
+    role: "Visual Designer", company: "Tesco Pay+",
+    impact: "Led the complete rebrand from PayQwiq to Tesco Pay+.",
+    points: [
+      "Designed new features and UI patterns for a fast-growing mobile user base.",
+      "Introduced motion and interaction detail to support feedback, clarity and brand."
+    ],
+    tags: ["Branding", "Mobile UI", "Motion"]
+  },
+  {
+    year: "2018", dates: "Oct 2018 — Mar 2019",
+    role: "Product Designer", company: "SOMO",
+    impact: "Made complex financial inputs understandable through motion.",
+    points: [
+      "Financial Calculator: a PWA using motion to explain changes across finance options.",
+      "Enterprise Forms Portal: complex form journeys with feedback states that reduced errors."
+    ],
+    tags: ["Web App", "Interaction", "Enterprise"]
+  },
+  {
+    year: "2019", dates: "Oct 2019 — Mar 2020",
+    role: "Product Designer", company: "SOMO",
+    impact: "Concept-to-UI work across web, watch and sustainable investing.",
+    points: [
+      "Education Platform: responsive site from competitor analysis through to high-fidelity UI.",
+      "Apple Watch prototype focused on glanceable information and interaction constraints.",
+      "Sustainable Investment App: a four-week end-to-end design sprint."
+    ],
+    tags: ["Responsive", "watchOS", "Design Sprint"]
+  },
+  {
+    year: "2020", dates: "Mar 2020 — Jun 2020",
+    role: "Product Designer", company: "Den / Elixir",
+    impact: "Rapid concepts, validated fast with stakeholders.",
+    points: [
+      "Delivered rapid design across multiple fast-paced projects.",
+      "Used interactive prototypes and motion to test and communicate concepts quickly."
+    ],
+    tags: ["Prototyping", "Workshops"]
+  },
+  {
+    year: "2020", dates: "Jun 2020 — Mar 2021",
+    role: "Product Design Lead", company: "Hastings Direct Insurance",
+    impact: "A future-facing proposition presented to the CEO — and it secured funding.",
+    points: [
+      "Led design in a newly formed CX Hub supporting an app-first strategy.",
+      "Used motion and state transitions to simplify complex mid-term adjustment journeys.",
+      "Took projects from early workshops through to final UI and interactive prototypes."
+    ],
+    tags: ["App-first", "Motion", "Lead"]
+  },
+  {
+    year: "2021", dates: "Mar 2021 — May 2023",
+    role: "Product Design Lead — App", company: "Nando's",
+    impact: "Raised the app's App Store rating from 2.2 to 4.8 as lead designer.",
+    points: [
+      "Refreshed the home screen and settings, modernising the core app experience.",
+      "Made log-in native with MFA — fixing a top source of negative reviews.",
+      "Built a custom Figma plugin and design library still used by the team."
+    ],
+    tags: ["Design System", "Motion", "Consumer App", "Lead"]
+  },
+  {
+    year: "2023", dates: "Apr 2023 — Jan 2026",
+    role: "Product Designer", company: "MOO",
+    impact: "Designing internal tooling supporting a product scaled to 150k+ monthly active users.",
+    points: [
+      "Backstage (internal CS platform): complex refund flows and richer customer-info views.",
+      "Led the redesign of the internal CRM transactional email system.",
+      "Began a scalable Figma email library for consistency, accessibility and maintainability."
+    ],
+    tags: ["Platforms", "Design System", "150k+ MAU"]
+  },
+  {
+    year: "2023", dates: "Dec 2023 — Mar 2024",
+    role: "Lead Product Designer", company: "Elixirr",
+    impact: "Motion-rich prototypes that won the client pitch.",
+    points: [
+      "Led design of a desktop dashboard to manage sites and assets at scale.",
+      "Extended the work into a React Native mobile app with consistent interaction patterns."
+    ],
+    tags: ["Prototyping", "Dashboard", "React Native", "Lead"]
+  },
+  {
+    year: "2024", dates: "Apr 2024 — Jun 2024",
+    role: "Lead Product Designer", company: "Oxford Active",
+    impact: "Took a web product to its first native app.",
+    points: [
+      "Evolved the existing web experience into a mobile-first native product.",
+      "Used motion and interaction design to improve onboarding clarity and transitions."
+    ],
+    tags: ["Native App", "Onboarding", "Lead"]
+  },
+  {
+    year: "2025", dates: "Nov 2025 — Jan 2026",
+    role: "Co-founder & Product Designer", company: "Gluten Free Scanner",
+    impact: "Co-founded and designed a consumer app from concept through MVP to live.",
+    points: [
+      "Sole designer owning UX, UI, interaction design, motion principles and the design system.",
+      "Used motion and micro-interactions to clarify scanning states and system feedback.",
+      "Shaped product strategy and the long-term roadmap with co-founders."
+    ],
+    tags: ["Founder", "Consumer App", "0→1", "Motion"]
+  },
+  {
+    year: "2026", dates: "Mar 2026 — Present",
+    role: "Product Designer", company: "Collinson Group", ongoing: true,
+    impact: "Designing new features and the design system for Priority Pass — and prototyping where the app goes next.",
+    points: [
+      "Designing and shipping new features for the Priority Pass app.",
+      "Developing and extending the product's design system.",
+      "Exploring future features through a highly feature-rich, interactive prototype."
+    ],
+    tags: ["Travel", "Consumer App", "Design System", "Prototyping"]
+  }
+];
+
+/* Newest first by end date; ongoing on top. */
+const MONTHS = { Jan:1, Feb:2, Mar:3, Apr:4, May:5, Jun:6, Jul:7, Aug:8, Sep:9, Oct:10, Nov:11, Dec:12 };
+const endKey = r => {
+  if (r.ongoing) return Infinity;
+  const after = (r.dates.split('—')[1] || '').trim();
+  if (/present/i.test(after)) return Infinity;
+  const m = after.match(/([A-Za-z]{3})[a-z]*\s+(\d{4})/);
+  return m ? (+m[2]) * 12 + (MONTHS[m[1]] || 0) : 0;
+};
+const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
+
+(function render() {
+  const tl = document.getElementById('timeline');
+  const frag = document.createDocumentFragment();
+  DISPLAY.forEach(r => {
+    const li = document.createElement('li');
+    li.className = 'entry';
+    li.innerHTML = `
+      <span class="entry__marker reveal" aria-hidden="true"></span>
+      <div class="entry__top">
+        <span class="entry__year reveal">${r.year}</span>
+        <time class="entry__dates reveal">${r.dates}</time>
+      </div>
+      <h2 class="entry__role reveal">${r.role}</h2>
+      <p class="entry__company reveal">${r.company}${r.ongoing ? '<span class="now">Current</span>' : ''}</p>
+      <p class="entry__impact reveal">${r.impact}</p>
+      <ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>
+      <p class="entry__tags reveal">${r.tags.join(' · ')}</p>`;
+    frag.appendChild(li);
+  });
+  tl.appendChild(frag);
+})();
+
+/* ---------- Motion ---------- */
+window.addEventListener('load', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) {
+    document.documentElement.classList.remove('anim');
+    return; // fully readable static page
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const entries = gsap.utils.toArray('.entry');
+  gsap.set('.reveal', { y: 18 });
+
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: self => { gsap.set('.progress', { scaleX: self.progress }); }
+  });
+
+  gsap.to('.timeline__progress', {
+    scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: '.timeline', start: 'top 60%', end: 'bottom 70%', scrub: 0.4 }
+  });
+
+  gsap.to('.intro .reveal', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
+
+  const hud = document.getElementById('hud');
+  const hudYear = document.getElementById('hudYear');
+  const hudCompany = document.getElementById('hudCompany');
+  const hudCount = document.getElementById('hudCount');
+
+  entries.forEach((el, i) => {
+    gsap.to(el.querySelectorAll('.reveal'), {
+      opacity: 1, y: 0, duration: 0.65, stagger: 0.05, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 82%' }
+    });
+    ScrollTrigger.create({
+      trigger: el, start: 'top 58%', end: 'bottom 58%',
+      onToggle: self => {
+        if (!self.isActive) return;
+        entries.forEach(e => e.classList.remove('is-active'));
+        el.classList.add('is-active');
+        hud.classList.add('is-active');
+        hudYear.textContent = DISPLAY[i].year;
+        hudCompany.textContent = DISPLAY[i].company;
+        hudCount.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(DISPLAY.length).padStart(2, '0');
+      }
+    });
+  });
+
+  gsap.to('.end .reveal', {
+    opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.end', start: 'top 85%' }
+  });
+});
+</script>
 </body>
 </html>
