@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Danny Barnes — Product Designer</title>
+<meta name="description" content="Danny Barnes — a visually-led and strategically minded product designer. Over 10 years crafting products and digital experiences." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('db-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* ============ Landing draft — riffing on Danny's deck hero ============ */
+  body { overflow-x: clip; }
+
+  .draft-tag {
+    position: fixed; left: 20px; bottom: 20px; z-index: 90;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--faint); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 13px; backdrop-filter: blur(8px);
+  }
+
+  /* ---------- Hero: statement left, drifting work-wall right ---------- */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+  .hero__copy { padding: 12vh 0 8vh; max-width: 36rem; }
+  .hero__kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); margin-bottom: clamp(28px, 6vh, 64px); }
+  .hero__kicker::after { content: ""; width: 34px; height: 2px; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero__sub { margin-top: 26px; color: var(--muted); font-size: clamp(1.02rem, 1.8vw, 1.22rem); line-height: 1.6; max-width: 32rem; }
+  .hero__row { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .wall { position: relative; height: 100svh; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1vw, 14px); overflow: hidden; }
+  .wall::before, .wall::after { content: ""; position: absolute; left: 0; right: 0; height: 12vh; z-index: 2; pointer-events: none; }
+  .wall::before { top: 0; background: linear-gradient(var(--bg), transparent); }
+  .wall::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+  .wall__col { position: relative; overflow: hidden; border-radius: 14px; }
+  .wall__stack { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); will-change: transform; }
+  .wall__stack img { width: 100%; display: block; border-radius: 14px; }
+
+  /* ---------- About: photos left, statement right ---------- */
+  .about { max-width: 1400px; margin: 0 auto; padding: clamp(60px, 14vh, 140px) clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .about__photos { display: grid; gap: clamp(12px, 1.6vw, 20px); }
+  .about__photos img { width: 100%; display: block; border-radius: 18px; box-shadow: var(--shadow); }
+  .about h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+  .about h2 em { font-style: normal; color: var(--accent); }
+  .about__sub { margin-top: 22px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.65; max-width: 34rem; }
+
+  /* ---------- Footer ---------- */
+  .foot { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) clamp(50px, 10vh, 100px); display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline; justify-content: space-between; color: var(--faint); font-size: 0.85rem; }
+  .foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  /* Reveal gating (hidden only when motion is on; static render shows everything) */
+  html.anim .reveal { opacity: 0; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero__copy { padding: 16vh 0 2vh; }
+    .wall { height: 46svh; margin-bottom: 6vh; }
+    .about { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <span class="draft-tag">Draft · v1 landing</span>
+
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        <span class="hero__kicker reveal">Danny Barnes</span>
+        <h1 class="reveal">A visually-led and strategically minded <em>product designer</em></h1>
+        <p class="hero__sub reveal">With over 10 years of crafting products and digital experiences, I add value to the projects I work on.</p>
+        <div class="hero__row reveal">
+          <a class="btn btn--primary" href="mailto:thedannybarnes@gmail.com"><span>Email me</span></a>
+          <a class="btn btn--secondary" href="timeline.html"><span>The work so far</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="wall" aria-hidden="true">
+        <div class="wall__col"><div class="wall__stack" data-speed="68"><img src="assets/wall-col-1.jpg" alt="" /><img src="assets/wall-col-1.jpg" alt="" /></div></div>
+        <div class="wall__col"><div class="wall__stack" data-speed="92" data-reverse="1"><img src="assets/wall-col-2.jpg" alt="" /><img src="assets/wall-col-2.jpg" alt="" /></div></div>
+        <div class="wall__col"><div class="wall__stack" data-speed="76"><img src="assets/wall-col-3.jpg" alt="" /><img src="assets/wall-col-3.jpg" alt="" /></div></div>
+        <div class="wall__col"><div class="wall__stack" data-speed="100" data-reverse="1"><img src="assets/wall-col-4.jpg" alt="" /><img src="assets/wall-col-4.jpg" alt="" /></div></div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about__photos">
+        <img class="reveal" src="assets/photo-sketching.jpg" alt="Danny sketching interface flows on paper at a table" />
+        <img class="reveal" src="assets/photo-wall.jpg" alt="Danny annotating printed screens pinned to a wall" />
+      </div>
+      <div>
+        <h2 class="reveal">I'm a multi-disciplined designer, comfortable at <em>all stages</em> of the design process</h2>
+        <p class="about__sub reveal">Whether it's ideating new features, analysing current flows or adding animation and interactivity, I can help to realise and meet product goals.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Danny Barnes</span>
+    <span>Draft page — the current live site is at <a href="/">dannybarnes.studio</a> · prototype at <a href="timeline.html">/timeline.html</a></span>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+window.addEventListener('load', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) {
+    document.documentElement.classList.remove('anim');
+    return; // static page: wall stands still, all content visible
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Hero copy: staggered entrance
+  gsap.set('.hero__copy .reveal', { y: 26 });
+  gsap.to('.hero__copy .reveal', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.1 });
+
+  // The work wall: each column drifts on an endless loop (duplicate stack = seamless wrap)
+  document.querySelectorAll('.wall__stack').forEach(stack => {
+    const dur = +stack.dataset.speed || 80;
+    const down = stack.dataset.reverse === '1';
+    gsap.fromTo(stack,
+      { yPercent: down ? -50 : 0 },
+      { yPercent: down ? 0 : -50, duration: dur, ease: 'none', repeat: -1 });
+  });
+
+  // About: reveal on scroll
+  gsap.set('.about .reveal', { y: 30 });
+  gsap.utils.toArray('.about .reveal').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 82%' }
+    });
+  });
+});
+</script>
+</body>
+</html>
