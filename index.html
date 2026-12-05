@@ -86,7 +86,8 @@
 
   /* ---------- Timeline ---------- */
   .timeline { position: relative; list-style: none; padding: 32px 0 64px; }
-  .timeline__line { position: absolute; top: 0; bottom: 0; left: 8px; width: 1px; background: var(--spine); }
+  /* track starts at the first entry's circle (ol padding 32 + marker offset 42) */
+  .timeline__line { position: absolute; top: 74px; bottom: 0; left: 8px; width: 1px; background: var(--spine); }
   .timeline__progress { position: absolute; inset: 0; background: var(--ink); transform: scaleY(1); transform-origin: top center; }
   html.anim .timeline__progress { transform: scaleY(0); }
 
@@ -227,7 +228,7 @@ const ROLES = [
     tags: ["Design System", "Motion", "Consumer App", "Lead"]
   },
   {
-    year: "2023", dates: "Apr 2023 — Jan 2026",
+    year: "2025", dates: "Oct 2025 — Jan 2026",
     role: "Product Designer", company: "MOO",
     impact: "Designing internal tooling supporting a product scaled to 150k+ monthly active users.",
     points: [
