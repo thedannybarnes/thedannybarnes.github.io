@@ -55,8 +55,15 @@
 
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left center; z-index: 100; }
 
+  .brand {
+    position: fixed; top: 22px; left: 24px; z-index: 90;
+    font-size: 0.95rem; font-weight: 700; color: var(--ink); text-decoration: none;
+  }
+  .brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
   .theme {
-    position: fixed; top: 18px; right: 22px; z-index: 90;
+    position: fixed; top: 18px; right: 24px; z-index: 90;
     background: none; border: 0; padding: 6px 2px; cursor: pointer;
     font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--soft);
   }
@@ -67,7 +74,6 @@
 
   /* ---------- Intro ---------- */
   .intro { min-height: 68vh; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 20px; }
-  .intro .name { font-size: 1rem; font-weight: 700; margin-bottom: clamp(28px, 6vh, 56px); }
   .intro h1 {
     font-size: clamp(1.9rem, 4.6vw, 3.3rem); font-weight: 700;
     letter-spacing: -0.015em; line-height: 1.16; max-width: 24ch;
@@ -129,10 +135,10 @@
 <body>
   <div class="progress" aria-hidden="true"></div>
 
+  <a class="brand" href="/">Danny Barnes</a>
   <button class="theme" id="themeBtn" type="button">Dark</button>
 
   <header class="intro wrap">
-    <p class="name reveal">Danny Barnes</p>
     <h1 class="reveal">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</h1>
     <p class="reveal">In the meantime, scroll to see my CV.</p>
   </header>
