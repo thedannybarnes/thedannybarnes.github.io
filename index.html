@@ -107,7 +107,7 @@
   .entry__year { display: block; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .entry__dates { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
   .entry__mark { display: flex; align-items: center; gap: 12px; min-height: 30px; }
-  .entry__mark img { height: 22px; width: auto; filter: grayscale(1); }
+  .entry__mark img { height: 22px; width: auto; }   /* full colour in light mode */
   .entry__mark img.is-tile { height: 30px; border-radius: 6px; }
   html[data-theme="dark"] .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); }
   @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); } }
@@ -229,7 +229,7 @@ const ROLES = [
   },
   {
     year: "2025", dates: "Oct 2025 — Jan 2026",
-    role: "Product Designer", company: "MOO",
+    role: "Product Designer", company: "MOO", logo: "assets/logos/moo.png",
     impact: "Designing internal tooling supporting a product scaled to 150k+ monthly active users.",
     points: [
       "Backstage (internal CS platform): complex refund flows and richer customer-info views.",
