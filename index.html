@@ -84,34 +84,28 @@
   .film { padding: 0 0 64px; }
   .film video { width: 100%; display: block; border: 1px solid var(--hairline); filter: grayscale(1) contrast(1.02); }
 
-  /* ---------- Sticky year ---------- */
-  .hud { position: sticky; top: 0; z-index: 50; pointer-events: none; }
-  .hud__inner { max-width: 980px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: baseline; gap: 16px; }
-  .hud__year { font-size: clamp(2.2rem, 8vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ghost); font-variant-numeric: tabular-nums; transition: color 0.3s ease; }
-  .hud__meta { display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(4px); transition: opacity 0.35s ease, transform 0.35s ease; }
-  .hud.is-active .hud__meta { opacity: 1; transform: none; }
-  .hud__company { font-weight: 600; font-size: 0.9rem; }
-  .hud__count { font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
-
   /* ---------- Timeline ---------- */
   .timeline { position: relative; list-style: none; padding: 32px 0 64px; }
   .timeline__line { position: absolute; top: 0; bottom: 0; left: 8px; width: 1px; background: var(--spine); }
   .timeline__progress { position: absolute; inset: 0; background: var(--ink); transform: scaleY(1); transform-origin: top center; }
   html.anim .timeline__progress { transform: scaleY(0); }
 
-  .entry { position: relative; padding: 36px 0 36px 48px; border-top: 1px solid var(--hairline); }
+  .entry {
+    position: relative; padding: 36px 0 36px 48px; border-top: 1px solid var(--hairline);
+    display: grid; grid-template-columns: 112px 1fr; column-gap: clamp(16px, 3vw, 40px); align-items: start;
+  }
   .entry:first-of-type { border-top: 0; }
   .entry__marker {
-    position: absolute; left: 3px; top: 44px; width: 11px; height: 11px; border-radius: 50%;
+    position: absolute; left: 3px; top: 42px; width: 11px; height: 11px; border-radius: 50%;
     background: var(--bg); border: 1.5px solid var(--ink); z-index: 2;
     transition: background 0.3s ease;
   }
   .entry.is-active .entry__marker { background: var(--ink); }
 
-  .entry__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-  .entry__year { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .entry__dates { font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
-  .entry__mark { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-height: 30px; }
+  .entry__when { padding-top: 2px; }
+  .entry__year { display: block; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .entry__dates { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .entry__mark { display: flex; align-items: center; gap: 12px; min-height: 30px; }
   .entry__mark img { height: 22px; width: auto; filter: grayscale(1); }
   .entry__mark img.is-tile { height: 30px; border-radius: 6px; }
   html[data-theme="dark"] .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); }
@@ -128,7 +122,10 @@
   .timeline { padding-bottom: 110px; }
 
   @media (max-width: 640px) {
-    .entry { padding-left: 36px; }
+    .entry { padding-left: 36px; grid-template-columns: 1fr; row-gap: 12px; }
+    .entry__when { display: flex; align-items: baseline; gap: 12px; padding-top: 0; }
+    .entry__year { font-size: 1.05rem; }
+    .entry__dates { margin-top: 0; }
   }
 </style>
 </head>
@@ -148,16 +145,6 @@
       <source src="assets/working-loop.mp4" type="video/mp4" />
     </video>
   </figure>
-
-  <div class="hud" id="hud" aria-hidden="true">
-    <div class="hud__inner">
-      <div class="hud__year" id="hudYear">2026</div>
-      <div class="hud__meta">
-        <div class="hud__company" id="hudCompany"></div>
-        <div class="hud__count" id="hudCount"></div>
-      </div>
-    </div>
-  </div>
 
   <main class="wrap">
     <ol class="timeline" id="timeline" aria-label="Career timeline">
@@ -313,20 +300,22 @@ const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
     li.className = 'entry';
     li.innerHTML = `
       <span class="entry__marker reveal" aria-hidden="true"></span>
-      <div class="entry__top">
-        <span class="entry__year reveal">${r.year}</span>
-        <time class="entry__dates reveal">${r.dates}</time>
+      <div class="entry__when reveal">
+        <span class="entry__year">${r.year}</span>
+        <time class="entry__dates">${r.dates}</time>
       </div>
-      <div class="entry__mark reveal">
-        ${r.logo
-          ? `<img src="${r.logo}" alt="${r.company}"${r.logoTile ? ' class="is-tile"' : ''} loading="lazy" />`
-          : `<span class="entry__logotype">${r.company}</span>`}
-        ${r.ongoing ? '<span class="now">Current</span>' : ''}
-      </div>
-      <h2 class="entry__role reveal">${r.role}</h2>
-      <p class="entry__impact reveal">${r.impact}</p>
-      <ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>
-      <p class="entry__tags reveal">${r.tags.join(' · ')}</p>`;
+      <div class="entry__body">
+        <div class="entry__mark reveal">
+          ${r.logo
+            ? `<img src="${r.logo}" alt="${r.company}"${r.logoTile ? ' class="is-tile"' : ''} loading="lazy" />`
+            : `<span class="entry__logotype">${r.company}</span>`}
+          ${r.ongoing ? '<span class="now">Current</span>' : ''}
+        </div>
+        <h2 class="entry__role reveal">${r.role}</h2>
+        <p class="entry__impact reveal">${r.impact}</p>
+        <ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>
+        <p class="entry__tags reveal">${r.tags.join(' · ')}</p>
+      </div>`;
     frag.appendChild(li);
   });
   tl.appendChild(frag);
@@ -392,12 +381,7 @@ window.addEventListener('load', () => {
     scrollTrigger: { trigger: '.film', start: 'top 85%' }
   });
 
-  const hud = document.getElementById('hud');
-  const hudYear = document.getElementById('hudYear');
-  const hudCompany = document.getElementById('hudCompany');
-  const hudCount = document.getElementById('hudCount');
-
-  entries.forEach((el, i) => {
+  entries.forEach(el => {
     gsap.to(el.querySelectorAll('.reveal'), {
       opacity: 1, y: 0, duration: 0.65, stagger: 0.05, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 82%' }
@@ -408,10 +392,6 @@ window.addEventListener('load', () => {
         if (!self.isActive) return;
         entries.forEach(e => e.classList.remove('is-active'));
         el.classList.add('is-active');
-        hud.classList.add('is-active');
-        hudYear.textContent = DISPLAY[i].year;
-        hudCompany.textContent = DISPLAY[i].company;
-        hudCount.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(DISPLAY.length).padStart(2, '0');
       }
     });
   });
