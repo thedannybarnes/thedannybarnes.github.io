@@ -115,7 +115,7 @@
   html[data-theme="dark"] .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); }
   @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .entry__mark img:not(.is-tile) { filter: grayscale(1) invert(1); } }
   .entry__logotype { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  .entry__mark .now { background: var(--stamp); color: var(--on-stamp); border-radius: 999px; padding: 3px 9px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .entry__mark .now { border: 1px solid var(--stamp); color: var(--stamp); background: transparent; border-radius: 999px; padding: 2px 8px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .tgroup { padding: 0 0 16px 48px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
   .entry + .tgroup { padding-top: 14px; }
   .entry__role { font-size: clamp(1.3rem, 2.8vw, 1.7rem); font-weight: 900; letter-spacing: -0.012em; line-height: 1.2; margin-top: 12px; }
