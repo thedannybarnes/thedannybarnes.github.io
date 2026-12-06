@@ -106,6 +106,7 @@
   .entry.is-active .entry__marker { background: var(--ink); }
 
   .entry__when { padding-top: 2px; }
+  .entry__since { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 3px; }
   .entry__year { display: block; font-size: 1.3rem; font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .entry__dates { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
   .entry__mark { display: flex; align-items: center; gap: 12px; min-height: 30px; }
@@ -307,8 +308,9 @@ const ROLES = [
   {
     year: "2022", dates: "Oct 2022 — Present",
     role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true, logoText: true, ongoing: true,
-    impact: "Co-founded and designed a consumer app from concept through MVP to live.",
+    impact: "What started as a side project is now an app used worldwide.",
     points: [
+      "Co-founded and designed a consumer app from concept through MVP to live.",
       "Sole designer owning UX, UI, interaction design, motion principles and the design system.",
       "Used motion and micro-interactions to clarify scanning states and system feedback.",
       "Shaped product strategy and the long-term roadmap with co-founders.",
@@ -364,6 +366,7 @@ const DISPLAY = [...ROLES].sort((a, b) => (endKey(b) - endKey(a)) || (startKey(b
     li.innerHTML = `
       <span class="entry__marker reveal" aria-hidden="true"></span>
       <div class="entry__when reveal">
+        ${r.ongoing ? '<span class="entry__since">Since</span>' : ''}
         <span class="entry__year">${r.year}</span>
         <time class="entry__dates">${r.dates}</time>
       </div>
