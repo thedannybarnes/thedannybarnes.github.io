@@ -105,6 +105,25 @@
   .v-f { gap: 8px; }
   .v-f .t { background: var(--ink); color: var(--bg); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 9px; }
 
+  /* F2 — pill stamps, softened */
+  .vp { gap: 8px; }
+  .vp .t { border-radius: 999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 11px; }
+  .vp1 .t { background: #2e2e33; color: #f1f1f2; }
+  .vp2 .t { background: #46464c; color: #ececee; }
+  .vp3 .t { background: #5a5a60; color: #e6e6e9; }
+  html[data-theme="dark"] .vp1 .t { background: #d9d9dc; color: #17171a; }
+  html[data-theme="dark"] .vp2 .t { background: #bcbcc1; color: #1a1a1d; }
+  html[data-theme="dark"] .vp3 .t { background: #9e9ea4; color: #1d1d20; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .vp1 .t { background: #d9d9dc; color: #17171a; }
+    html:not([data-theme="light"]) .vp2 .t { background: #bcbcc1; color: #1a1a1d; }
+    html:not([data-theme="light"]) .vp3 .t { background: #9e9ea4; color: #1d1d20; }
+  }
+  .steplabel { margin-top: 26px; font-size: 0.78rem; color: var(--soft); }
+  .steplabel:first-of-type { margin-top: 0; }
+  .steplabel + .tags { margin-top: 8px; }
+  .tags + .tags { margin-top: 10px; }
+
   /* G — numbered index */
   .v-g { row-gap: 6px; column-gap: 22px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
   .v-g .t::before { content: attr(data-n); margin-right: 7px; color: var(--soft); font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -239,6 +258,32 @@
         <p class="sample__altnote">The same treatment on another entry's tags:</p>
         <p class="tags v-f"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ F2 ============ -->
+  <section class="variant">
+    <h2 class="variant__label">F2 — Pill stamps, softened</h2>
+    <p class="variant__why">F per your note: pill-shaped, and stepped off pure black-on-white. Three strengths — <strong>i</strong> is now on the live page; say the word if you'd rather ii or iii.</p>
+    <div class="sample">
+      <p class="steplabel">i — a tad softer (live)</p>
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags vp vp1"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <p class="tags vp vp1"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+
+      <p class="steplabel">ii — softer</p>
+      <p class="tags vp vp2"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <p class="tags vp vp2"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+
+      <p class="steplabel">iii — muted</p>
+      <p class="tags vp vp3"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <p class="tags vp vp3"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
     </div>
   </section>
 
