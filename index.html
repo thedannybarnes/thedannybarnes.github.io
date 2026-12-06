@@ -116,6 +116,8 @@
   .entry__role { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; margin-top: 8px; }
   .entry__impact { margin-top: 14px; font-weight: 600; max-width: 56ch; }
   .entry__list { margin-top: 12px; padding-left: 18px; color: var(--mid); display: grid; gap: 5px; font-size: 0.93rem; max-width: 60ch; }
+  .entry__proj { margin-top: 20px; font-size: 0.95rem; font-weight: 700; letter-spacing: -0.005em; }
+  .entry__proj + .entry__list { margin-top: 8px; }
   .entry__tags { margin-top: 14px; color: var(--soft); font-size: 0.8rem; }
 
   html.anim .reveal { opacity: 0; }
@@ -230,13 +232,29 @@ const ROLES = [
   {
     year: "2025", dates: "Oct 2025 — Jan 2026",
     role: "Product Designer", company: "MOO", logo: "assets/logos/moo.png",
-    impact: "Designing internal tooling supporting a product scaled to 150k+ monthly active users.",
-    points: [
-      "Backstage (internal CS platform): complex refund flows and richer customer-info views.",
-      "Led the redesign of the internal CRM transactional email system.",
-      "Began a scalable Figma email library for consistency, accessibility and maintainability."
+    impact: "Led design across MOO's internal platforms — customer service tooling and the transactional email system.",
+    projects: [
+      {
+        name: "Backstage (Internal Customer Service Platform)",
+        points: [
+          "Led design enhancements for Backstage, MOO's internal customer service platform.",
+          "Designed and delivered complex refund flows, supporting multiple edge cases and operational scenarios.",
+          "Expanded and restructured customer information views to better support support agents' decision-making.",
+          "Designed a bespoke production details screen, directly informed by user feedback and day-to-day platform usage."
+        ]
+      },
+      {
+        name: "Transactional Email Redesign (Internal CRM)",
+        points: [
+          "Led the redesign of MOO's internal CRM transactional email system.",
+          "Conducted user testing on existing emails to identify usability issues, content gaps and opportunities for improvement.",
+          "Ran collaborative workshops with stakeholders to align on goals, tone of voice and content strategy.",
+          "Began designing a scalable Figma design library to standardise email components and empower future iteration by the team.",
+          "Focused on consistency, accessibility and maintainability across the email ecosystem."
+        ]
+      }
     ],
-    tags: ["Platforms", "Design System", "150k+ MAU"]
+    tags: ["Internal Platforms", "Design System", "User Testing"]
   },
   {
     year: "2023", dates: "Dec 2023 — Mar 2024",
@@ -314,7 +332,11 @@ const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
         </div>
         <h2 class="entry__role reveal">${r.role}</h2>
         <p class="entry__impact reveal">${r.impact}</p>
-        <ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>
+        ${r.projects
+          ? r.projects.map(pr => `
+            <h3 class="entry__proj reveal">${pr.name}</h3>
+            <ul class="entry__list">${pr.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>`).join('')
+          : `<ul class="entry__list">${r.points.map(p => `<li class="reveal">${p}</li>`).join('')}</ul>`}
         <p class="entry__tags reveal">${r.tags.join(' · ')}</p>
       </div>`;
     frag.appendChild(li);
