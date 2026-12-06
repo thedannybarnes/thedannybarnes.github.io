@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Type combinations — lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<script>
+  try {
+    var t = localStorage.getItem('db-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --ink: #111113; --mid: #55555a; --soft: #86868c;
+    --hairline: #e4e4e6; --spine: #d8d8db; --ghost: #f0f0f1;
+    --stamp: #2e2e33; --on-stamp: #f1f1f2;
+  }
+  html[data-theme="dark"] { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; --stamp: #d9d9dc; --on-stamp: #17171a; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; --stamp: #d9d9dc; --on-stamp: #17171a; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 120px 24px 120px;
+  }
+
+  .brand {
+    position: fixed; top: 20px; left: 24px; z-index: 10;
+    font-size: 1.12rem; font-weight: 700; color: var(--ink); text-decoration: none;
+    background: var(--bg); padding: 2px 6px; margin: -2px -6px;
+  }
+  .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .theme {
+    position: fixed; top: 22px; right: 24px; z-index: 10;
+    appearance: none; background: var(--bg); border: 0; cursor: pointer;
+    font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--soft);
+    padding: 2px 6px; margin: -2px -6px;
+  }
+  .theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  main { max-width: 760px; margin: 0 auto; }
+
+  h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .lede { margin-top: 14px; color: var(--mid); max-width: 60ch; }
+  .lede + .lede { margin-top: 8px; }
+
+  .variant { margin-top: 56px; border-top: 1px solid var(--hairline); padding-top: 30px; }
+  .variant__label { font-size: 0.95rem; font-weight: 700; }
+  .variant__why { margin-top: 4px; color: var(--soft); font-size: 0.85rem; max-width: 60ch; }
+
+  /* ---- sample: hero line + trimmed entry; faces come from variant vars ---- */
+  .sample { margin-top: 30px; --fd: 'Inter'; --fb: 'Inter'; --fm: 'Inter'; --wd: 700; --lsd: -0.015em; }
+  .s-hero {
+    font-family: var(--fd), system-ui, sans-serif;
+    font-size: clamp(1.8rem, 4.2vw, 3rem); font-weight: var(--wd);
+    letter-spacing: var(--lsd); line-height: 1.16; max-width: 24ch;
+  }
+  .s-entry { margin-top: 38px; display: grid; grid-template-columns: 96px 1fr; column-gap: clamp(16px, 3vw, 32px); align-items: start; }
+  .s-year { display: block; font-family: var(--fd), system-ui, sans-serif; font-size: 1.3rem; font-weight: var(--wd); font-variant-numeric: tabular-nums; }
+  .s-dates { display: block; margin-top: 4px; font-family: var(--fm), system-ui, sans-serif; font-size: 0.78rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .s-mark { display: flex; align-items: center; min-height: 30px; }
+  .s-mark img { height: 22px; width: auto; }
+  html[data-theme="dark"] .s-mark img { filter: grayscale(1) invert(1); }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .s-mark img { filter: grayscale(1) invert(1); } }
+  .s-role {
+    font-family: var(--fd), system-ui, sans-serif;
+    font-size: 1.5rem; font-weight: var(--wd); letter-spacing: var(--lsd); line-height: 1.2; margin-top: 12px;
+  }
+  .s-impact { font-family: var(--fb), system-ui, sans-serif; margin-top: 18px; font-weight: 600; max-width: 56ch; }
+  .s-list { font-family: var(--fb), system-ui, sans-serif; margin-top: 18px; padding-left: 18px; color: var(--mid); display: grid; gap: 9px; font-size: 0.93rem; max-width: 60ch; }
+  .s-tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .s-tags .t {
+    font-family: var(--fm), system-ui, sans-serif;
+    background: var(--stamp); color: var(--on-stamp);
+    border-radius: 999px; padding: 5px 11px;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  }
+
+  /* ---- the combinations ---- */
+  .vt-a { }
+  .vt-b { --fd: 'Instrument Serif'; --wd: 400; --lsd: 0; }
+  .vt-b .s-hero, .vt-b .s-role { font-family: 'Instrument Serif', Georgia, serif; }
+  .vt-b .s-year { font-family: 'Instrument Serif', Georgia, serif; }
+  .vt-c { --fd: 'Bricolage Grotesque'; --wd: 700; --lsd: -0.01em; }
+  .vt-d { --fd: 'Space Grotesk'; --wd: 700; --lsd: -0.01em; --fm: 'Space Grotesk'; }
+  .vt-e { --fd: 'Satoshi'; --wd: 900; --lsd: -0.012em; --fb: 'Satoshi'; --fm: 'Satoshi'; }
+  .vt-e .s-impact { font-weight: 700; }
+  .vt-f { --fd: 'Geist'; --wd: 700; --lsd: -0.012em; --fb: 'Geist'; --fm: 'Geist Mono'; }
+  .vt-f .s-dates { letter-spacing: 0; }
+  .vt-f .s-tags .t { letter-spacing: 0.04em; font-weight: 500; }
+
+  .end { margin-top: 64px; border-top: 1px solid var(--hairline); padding-top: 26px; color: var(--mid); max-width: 60ch; }
+</style>
+</head>
+<body>
+
+<a class="brand" href="/">Danny Barnes</a>
+<button class="theme" id="themeBtn" type="button">Dark</button>
+
+<main>
+  <h1>Type combinations</h1>
+  <p class="lede">Six pairings, each applied to the real hero line and a real entry — headline and role carry the display face, impact and bullets the body face, dates and tags the meta face. Everything else (sizes, spacing, pills) is exactly as live, so only the type changes.</p>
+  <p class="lede">All faces are free to ship (Google Fonts / Fontshare). Flip the theme top right — a display face can feel different in the dark.</p>
+
+  <!-- A -->
+  <section class="variant">
+    <h2 class="variant__label">A — Inter, as it is today</h2>
+    <p class="variant__why">The reference. Capable and neutral — and part of why the site can read “default”.</p>
+    <div class="sample vt-a">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="variant">
+    <h2 class="variant__label">B — Instrument Serif over Inter</h2>
+    <p class="variant__why">The editorial move: a sharp display serif for headlines, year and role; everything else stays grotesque. The most fashionable pairing on current portfolio sites — and the one that changes your voice most.</p>
+    <div class="sample vt-b">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="variant">
+    <h2 class="variant__label">C — Bricolage Grotesque over Inter</h2>
+    <p class="variant__why">A grotesque with genuine character at display sizes — slightly compressed, a bit of flare — while the body stays quiet. Modern without going serif.</p>
+    <div class="sample vt-c">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="variant">
+    <h2 class="variant__label">D — Space Grotesk over Inter</h2>
+    <p class="variant__why">Techy-modern display with distinctive numerals — the year rail and dates get personality. Meta layer (dates, tags) follows the display face here.</p>
+    <div class="sample vt-d">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E -->
+  <section class="variant">
+    <h2 class="variant__label">E — Satoshi throughout</h2>
+    <p class="variant__why">One family, swapped wholesale — a more contemporary cut than Inter (geometric, confident heavy weights). Modernises the whole page without changing its architecture.</p>
+    <div class="sample vt-e">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F -->
+  <section class="variant">
+    <h2 class="variant__label">F — Geist with Geist Mono meta</h2>
+    <p class="variant__why">The systematic designer-engineer look: a precise neutral for display and body, monospace for dates and tags. The mono meta layer suits the monochrome discipline.</p>
+    <div class="sample vt-f">
+      <p class="s-hero">I'm a visually-led and strategically minded product designer and I'm currently redoing my website.</p>
+      <div class="s-entry">
+        <div><span class="s-year">2021</span><time class="s-dates">Mar 2021 — May 2023</time></div>
+        <div>
+          <div class="s-mark"><img src="assets/logos/nandos.png" alt="" /></div>
+          <h3 class="s-role">Product Design Lead — App</h3>
+          <p class="s-impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+          <ul class="s-list">
+            <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+            <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+          </ul>
+          <p class="s-tags"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="end">Pick a letter — or a blend (C's display with F's mono meta works, say) — and the winner ships sitewide: hero, timeline, controls, everything. All of these are free to use commercially.</p>
+</main>
+
+<script>
+(function theme() {
+  const btn = document.getElementById('themeBtn');
+  const effective = () =>
+    document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('db-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+
+</body>
+</html>
