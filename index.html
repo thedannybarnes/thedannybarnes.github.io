@@ -302,8 +302,8 @@ const ROLES = [
     tags: ["Native App", "Onboarding", "Lead"]
   },
   {
-    year: "2025", dates: "Nov 2025 — Jan 2026",
-    role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true, logoText: true,
+    year: "2022", dates: "Oct 2022 — Present",
+    role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true, logoText: true, ongoing: true,
     impact: "Co-founded and designed a consumer app from concept through MVP to live.",
     points: [
       "Sole designer owning UX, UI, interaction design, motion principles and the design system.",
@@ -335,7 +335,13 @@ const endKey = r => {
   const m = after.match(/([A-Za-z]{3})[a-z]*\s+(\d{4})/);
   return m ? (+m[2]) * 12 + (MONTHS[m[1]] || 0) : 0;
 };
-const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
+const startKey = r => {
+  const before = (r.dates.split('—')[0] || '').trim();
+  const m = before.match(/([A-Za-z]{3})[a-z]*\s+(\d{4})/);
+  return m ? (+m[2]) * 12 + (MONTHS[m[1]] || 0) : 0;
+};
+/* Ties (e.g. two ongoing roles) break by most recent start, so the day job leads. */
+const DISPLAY = [...ROLES].sort((a, b) => (endKey(b) - endKey(a)) || (startKey(b) - startKey(a)));
 
 (function render() {
   const tl = document.getElementById('timeline');
