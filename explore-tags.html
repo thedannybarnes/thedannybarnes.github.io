@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Tag treatments — lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  // Restore a chosen theme before paint (unset = follow the system). Shares the site's key.
+  try {
+    var t = localStorage.getItem('db-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111113;
+    --mid: #55555a;
+    --soft: #86868c;
+    --hairline: #e4e4e6;
+    --spine: #d8d8db;
+    --ghost: #f0f0f1;
+  }
+  html[data-theme="dark"] { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 120px 24px 120px;
+  }
+
+  .brand {
+    position: fixed; top: 20px; left: 24px; z-index: 10;
+    font-size: 1.12rem; font-weight: 700; color: var(--ink); text-decoration: none;
+    background: var(--bg); padding: 2px 6px; margin: -2px -6px;
+  }
+  .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .theme {
+    position: fixed; top: 22px; right: 24px; z-index: 10;
+    appearance: none; background: var(--bg); border: 0; cursor: pointer;
+    font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--soft);
+    padding: 2px 6px; margin: -2px -6px;
+  }
+  .theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  main { max-width: 680px; margin: 0 auto; }
+
+  h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .lede { margin-top: 14px; color: var(--mid); max-width: 58ch; }
+  .lede + .lede { margin-top: 8px; }
+
+  .variant { margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 30px; }
+  .variant__label { font-size: 0.95rem; font-weight: 700; }
+  .variant__why { margin-top: 4px; color: var(--soft); font-size: 0.85rem; max-width: 58ch; }
+
+  /* --- sample entry context (mirrors the live timeline entry) --- */
+  .sample { margin-top: 28px; }
+  .sample__mark { display: flex; align-items: center; min-height: 30px; }
+  .sample__mark img { height: 22px; width: auto; }
+  html[data-theme="dark"] .sample__mark img { filter: grayscale(1) invert(1); }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .sample__mark img { filter: grayscale(1) invert(1); } }
+  .sample__role { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; margin-top: 8px; }
+  .sample__impact { margin-top: 14px; font-weight: 600; max-width: 56ch; }
+  .sample__list { margin-top: 12px; padding-left: 18px; color: var(--mid); display: grid; gap: 5px; font-size: 0.93rem; max-width: 60ch; }
+  .sample__alt { margin-top: 26px; }
+  .sample__altnote { font-size: 0.78rem; color: var(--soft); margin-bottom: 8px; }
+
+  /* --- the tag rows --- */
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; }
+  .sample__alt .tags { margin-top: 0; }
+
+  /* A — as it is today */
+  .v-a { color: var(--soft); font-size: 0.8rem; }
+  .v-a .t + .t::before { content: "·"; margin: 0 7px; }
+
+  /* B — tracked caps in ink */
+  .v-b { row-gap: 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .v-b .t + .t::before { content: "·"; margin: 0 10px; color: var(--soft); font-weight: 400; }
+
+  /* C — mono metadata */
+  .v-c { row-gap: 4px; font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--mid); }
+  .v-c .t + .t::before { content: "/"; margin: 0 9px; color: var(--soft); }
+
+  /* D — hairline dividers */
+  .v-d { row-gap: 6px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--mid); }
+  .v-d .t + .t { border-left: 1px solid var(--spine); padding-left: 12px; margin-left: 12px; }
+
+  /* E — hairline boxes (sharp corners, unfilled) */
+  .v-e { gap: 8px; }
+  .v-e .t { border: 1px solid var(--spine); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 9px; }
+
+  /* F — ink stamps */
+  .v-f { gap: 8px; }
+  .v-f .t { background: var(--ink); color: var(--bg); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 9px; }
+
+  /* G — numbered index */
+  .v-g { row-gap: 6px; column-gap: 22px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  .v-g .t::before { content: attr(data-n); margin-right: 7px; color: var(--soft); font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+  .end { margin-top: 56px; border-top: 1px solid var(--hairline); padding-top: 26px; color: var(--mid); max-width: 58ch; }
+</style>
+</head>
+<body>
+
+<a class="brand" href="/">Danny Barnes</a>
+<button class="theme" id="themeBtn" type="button">Dark</button>
+
+<main>
+  <h1>Tag treatments</h1>
+  <p class="lede">The tag line is currently the quietest element on the page. Here are seven levels of presence for it — same monochrome rules throughout: type, hairlines and ink, nothing rounded, nothing coloured. Each is shown on a real entry, with a second tag set below it so you can judge different shapes (“0→1”, single words).</p>
+  <p class="lede">Flip the theme (top right) — the boxed and stamped options change character most in dark mode.</p>
+
+  <!-- ============ A ============ -->
+  <section class="variant">
+    <h2 class="variant__label">A — As it is today</h2>
+    <p class="variant__why">Soft grey, 0.8rem, middots. The reference.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-a"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-a"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="variant">
+    <h2 class="variant__label">B — Tracked caps, set in ink</h2>
+    <p class="variant__why">The same line, smaller but full-strength: uppercase, letterspaced, ink instead of grey. The smallest move that stops it whispering.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-b"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-b"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="variant">
+    <h2 class="variant__label">C — Mono metadata</h2>
+    <p class="variant__why">Monospace, like file metadata. A quiet technical voice against the Inter — reads as a spec, not a decoration.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-c"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-c"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D ============ -->
+  <section class="variant">
+    <h2 class="variant__label">D — Hairline dividers</h2>
+    <p class="variant__why">Terms separated by thin vertical rules — the same line language as the spine and the page's hairlines. Newspaper meta.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-d"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-d"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ E ============ -->
+  <section class="variant">
+    <h2 class="variant__label">E — Hairline boxes</h2>
+    <p class="variant__why">Sharp-cornered, unfilled, hairline-bordered — archival spec labels. The closest of the seven to “chips”, kept square and empty so it stays editorial; your call whether it crosses the line.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-e"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-e"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ F ============ -->
+  <section class="variant">
+    <h2 class="variant__label">F — Ink stamps</h2>
+    <p class="variant__why">Solid ink, paper type, square corners — printed stamps. The loudest option here; inverts to white blocks in dark mode.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-f"><span class="t">Design System</span><span class="t">Motion</span><span class="t">Consumer App</span><span class="t">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-f"><span class="t">Founder</span><span class="t">Consumer App</span><span class="t">0→1</span><span class="t">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ G ============ -->
+  <section class="variant">
+    <h2 class="variant__label">G — Numbered index</h2>
+    <p class="variant__why">An index rather than a list — numbers in grey, terms in ink. Still just type, but a touch more designed.</p>
+    <div class="sample">
+      <div class="sample__mark"><img src="assets/logos/nandos.png" alt="" /></div>
+      <h3 class="sample__role">Product Design Lead — App</h3>
+      <p class="sample__impact">Raised the app's App Store rating from 2.2 to 4.8 as lead designer.</p>
+      <ul class="sample__list">
+        <li>Led product design across the Nando's app, working closely with product owners and engineering teams.</li>
+        <li>Introduced motion principles and interaction patterns to express brand personality within the product experience.</li>
+      </ul>
+      <p class="tags v-g"><span class="t" data-n="01">Design System</span><span class="t" data-n="02">Motion</span><span class="t" data-n="03">Consumer App</span><span class="t" data-n="04">Lead</span></p>
+      <div class="sample__alt">
+        <p class="sample__altnote">The same treatment on another entry's tags:</p>
+        <p class="tags v-g"><span class="t" data-n="01">Founder</span><span class="t" data-n="02">Consumer App</span><span class="t" data-n="03">0→1</span><span class="t" data-n="04">Motion</span></p>
+      </div>
+    </div>
+  </section>
+
+  <p class="end">Pick a letter — or a blend (B's ink with D's dividers, say) — and it goes on the live page. Worth judging in both themes before you call it.</p>
+</main>
+
+<script>
+/* Theme toggle (plain text; shares the site's stored choice) */
+(function theme() {
+  const btn = document.getElementById('themeBtn');
+  const effective = () =>
+    document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('db-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+
+</body>
+</html>
