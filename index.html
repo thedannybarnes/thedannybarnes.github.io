@@ -222,6 +222,7 @@ const ROLES = [
     impact: "A future-facing proposition presented to the CEO — and it secured funding.",
     points: [
       "Led design in a newly formed CX Hub supporting an app-first strategy.",
+      "Redesigned the app dashboard, improving clarity through layout, interaction and motion feedback.",
       "Used motion and state transitions to simplify complex mid-term adjustment journeys.",
       "Took projects from early workshops through to final UI and interactive prototypes."
     ],
@@ -275,7 +276,9 @@ const ROLES = [
     impact: "Motion-rich prototypes that won the client pitch.",
     points: [
       "Led design of a desktop dashboard to manage sites and assets at scale.",
-      "Extended the work into a React Native mobile app with consistent interaction patterns."
+      "Extended the work into a React Native mobile app with consistent interaction patterns.",
+      "Created interactive, motion-rich prototypes to communicate complex workflows and system behaviour — instrumental in winning the client pitch.",
+      "Partnered with stakeholders to translate business complexity into clear, user-centred experiences."
     ],
     tags: ["Prototyping", "Dashboard", "React Native", "Lead"]
   },
@@ -285,18 +288,21 @@ const ROLES = [
     impact: "Took a web product to its first native app.",
     points: [
       "Evolved the existing web experience into a mobile-first native product.",
+      "Identified and resolved usability issues through user research, journey mapping and prototyping.",
+      "Designed end-to-end flows and high-fidelity UI, collaborating closely with engineering to ensure build-ready designs.",
       "Used motion and interaction design to improve onboarding clarity and transitions."
     ],
     tags: ["Native App", "Onboarding", "Lead"]
   },
   {
     year: "2025", dates: "Nov 2025 — Jan 2026",
-    role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true,
+    role: "Co-founder & Product Designer", company: "Gluten Free Scanner", logo: "assets/logos/gfs.jpg", logoTile: true, logoText: true,
     impact: "Co-founded and designed a consumer app from concept through MVP to live.",
     points: [
       "Sole designer owning UX, UI, interaction design, motion principles and the design system.",
       "Used motion and micro-interactions to clarify scanning states and system feedback.",
-      "Shaped product strategy and the long-term roadmap with co-founders."
+      "Shaped product strategy and the long-term roadmap with co-founders.",
+      "Continuous experimentation with new features and flows to drive product growth."
     ],
     tags: ["Founder", "Consumer App", "0→1", "Motion"]
   },
@@ -339,7 +345,7 @@ const DISPLAY = [...ROLES].sort((a, b) => endKey(b) - endKey(a));
       <div class="entry__body">
         <div class="entry__mark reveal">
           ${r.logo
-            ? `<img src="${r.logo}" alt="${r.company}"${r.logoTile ? ' class="is-tile"' : ''} loading="lazy" />`
+            ? `<img src="${r.logo}" alt="${r.logoText ? '' : r.company}"${r.logoTile ? ' class="is-tile"' : ''} loading="lazy" />${r.logoText ? `<span class="entry__logotype">${r.company}</span>` : ''}`
             : `<span class="entry__logotype">${r.company}</span>`}
           ${r.ongoing ? '<span class="now">Current</span>' : ''}
         </div>
