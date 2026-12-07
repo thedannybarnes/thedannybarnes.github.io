@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Danny Barnes</title>
+<meta name="description" content="How Danny Barnes approaches product design — and the music, photography, animation and 3D he makes outside of it." />
+<!-- Draft: unlinked and unindexed until approved. Remove this when the page goes public. -->
+<meta name="robots" content="noindex" />
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CH0HZQ224"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-4CH0HZQ224');
+</script>
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<script>
+  // Restore a chosen theme before paint (unset = follow the system).
+  try {
+    var t = localStorage.getItem('db-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  // Pre-animation states apply only when motion is welcome (removed again if GSAP fails).
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+  }
+</script>
+<style>
+  /* Monochrome. Light by default, inverts automatically for dark-mode users. */
+  :root {
+    --bg: #ffffff;
+    --ink: #111113;
+    --mid: #55555a;
+    --soft: #86868c;
+    --hairline: #e4e4e6;
+    --spine: #d8d8db;
+    --ghost: #f0f0f1;
+    --stamp: #2e2e33;
+    --on-stamp: #f1f1f2;
+  }
+  html[data-theme="dark"] { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; --stamp: #d9d9dc; --on-stamp: #17171a; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { --bg: #0e0e10; --ink: #f2f2f3; --mid: #a8a8ad; --soft: #77777d; --hairline: #242428; --spine: #2e2e33; --ghost: #19191c; --stamp: #d9d9dc; --on-stamp: #17171a; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+
+  .brand {
+    position: fixed; top: 22px; left: 24px; z-index: 90;
+    font-size: 1.12rem; font-weight: 700; color: var(--ink); text-decoration: none;
+  }
+  .brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .theme {
+    position: fixed; top: 18px; right: 24px; z-index: 90;
+    background: none; border: 0; padding: 6px 2px; cursor: pointer;
+    font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--soft);
+  }
+  .theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Intro ---------- */
+  .intro { min-height: 48vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 150px 0 10px; }
+  .intro h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.3rem); font-weight: 900;
+    letter-spacing: -0.012em; line-height: 1.16; max-width: 26ch;
+  }
+  .intro p { margin-top: 24px; color: var(--mid); max-width: 54ch; font-size: clamp(1.1rem, 2vw, 1.35rem); }
+
+  /* ---------- Sections ---------- */
+  .sec { padding-top: 96px; }
+  .sec__label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+  .prose { margin-top: 22px; color: var(--mid); max-width: 60ch; display: grid; gap: 14px; font-size: 1.02rem; }
+  .prose strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Skills ---------- */
+  .skills { list-style: none; margin-top: 30px; }
+  .skill {
+    display: grid; grid-template-columns: 56px 1fr 1.1fr; column-gap: 24px;
+    padding: 26px 0; border-top: 1px solid var(--hairline); align-items: baseline;
+  }
+  .skill:last-child { border-bottom: 1px solid var(--hairline); }
+  .skill__num { font-size: 0.8rem; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .skill__name { font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 900; letter-spacing: -0.012em; line-height: 1.2; }
+  .skill__desc { color: var(--mid); font-size: 0.95rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .skill { transition: opacity 0.25s ease; }
+    .skills:hover .skill { opacity: 0.4; }
+    .skills .skill:hover { opacity: 1; }
+  }
+
+  /* ---------- Hover preview card ---------- */
+  #pv {
+    position: fixed; top: 0; left: 0; z-index: 80; width: 200px; height: 132px;
+    background: var(--bg); border: 1px solid var(--hairline);
+    box-shadow: 0 14px 34px rgba(17, 17, 19, 0.14);
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  #pv.is-live { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
+  .vg { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+  .vg.is-on { opacity: 1; }
+
+  /* 01 — product: a flow of frames filling in sequence */
+  .v-flow { display: flex; gap: 10px; align-items: center; }
+  .v-flow i { display: block; width: 34px; height: 24px; border: 1px solid var(--mid); position: relative; overflow: hidden; }
+  .v-flow i::after { content: ''; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: pvFill 3.3s infinite; }
+  .v-flow i:nth-child(2)::after { animation-delay: 1.1s; }
+  .v-flow i:nth-child(3)::after { animation-delay: 2.2s; }
+  @keyframes pvFill { 0% { transform: scaleX(0); } 15% { transform: scaleX(1); } 70% { transform: scaleX(1); } 85% { transform: scaleX(0); } 100% { transform: scaleX(0); } }
+
+  /* 02 — motion: a dot with a springy ease */
+  .v-spring { width: 100px; border-top: 1px solid var(--hairline); position: relative; }
+  .v-spring i { position: absolute; top: -5px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: pvSpring 1.4s cubic-bezier(0.68, -0.4, 0.32, 1.4) infinite alternate; }
+  @keyframes pvSpring { from { transform: translateX(0); } to { transform: translateX(90px); } }
+
+  /* 03 — systems: components assembling */
+  .v-grid { display: grid; grid-template-columns: repeat(4, 14px); gap: 6px; }
+  .v-grid i { width: 14px; height: 14px; background: var(--ink); opacity: 0.12; animation: pvCell 2.8s infinite; }
+  .v-grid i:nth-child(2) { animation-delay: 0.15s; } .v-grid i:nth-child(3) { animation-delay: 0.3s; }
+  .v-grid i:nth-child(4) { animation-delay: 0.45s; } .v-grid i:nth-child(5) { animation-delay: 0.6s; }
+  .v-grid i:nth-child(6) { animation-delay: 0.75s; } .v-grid i:nth-child(7) { animation-delay: 0.9s; }
+  .v-grid i:nth-child(8) { animation-delay: 1.05s; } .v-grid i:nth-child(9) { animation-delay: 1.2s; }
+  .v-grid i:nth-child(10) { animation-delay: 1.35s; } .v-grid i:nth-child(11) { animation-delay: 1.5s; }
+  .v-grid i:nth-child(12) { animation-delay: 1.65s; }
+  @keyframes pvCell { 0% { opacity: 0.12; } 25% { opacity: 1; } 55% { opacity: 1; } 75% { opacity: 0.12; } 100% { opacity: 0.12; } }
+
+  /* 04 — prototyping: a cursor tapping a screen that responds */
+  .v-proto { width: 84px; height: 56px; border: 1px solid var(--mid); position: relative; }
+  .v-proto .bar { position: absolute; left: 8px; right: 8px; height: 8px; background: var(--ink); animation: pvScreen 2.6s steps(1) infinite; }
+  .v-proto .cur { position: absolute; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); right: -14px; bottom: -10px; animation: pvCur 2.6s ease-in-out infinite; }
+  @keyframes pvScreen { 0% { top: 8px; } 50% { top: 38px; } 100% { top: 8px; } }
+  @keyframes pvCur {
+    0% { transform: translate(0, 0) scale(1); }
+    38% { transform: translate(-44px, -32px) scale(1); }
+    46% { transform: translate(-44px, -32px) scale(0.55); }
+    54% { transform: translate(-44px, -32px) scale(1); }
+    88% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  /* 05 — AI: a prompt arriving a word at a time */
+  .v-ai { font-size: 0.82rem; font-weight: 500; color: var(--ink); display: flex; gap: 5px; align-items: center; }
+  .v-ai span { opacity: 0; animation: pvWord 3.2s infinite; }
+  .v-ai span:nth-child(1) { animation-delay: 0.15s; } .v-ai span:nth-child(2) { animation-delay: 0.5s; }
+  .v-ai span:nth-child(3) { animation-delay: 0.85s; } .v-ai span:nth-child(4) { animation-delay: 1.2s; }
+  .v-ai i { width: 7px; height: 15px; background: var(--ink); animation: pvCaret 1s steps(1) infinite; }
+  @keyframes pvWord { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 95% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes pvCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vg *, .vg *::after { animation: none !important; }
+  }
+
+  /* ---------- Polaroids ---------- */
+  /* Physical objects: the frames stay white in dark mode, like the logo tiles. */
+  .pols { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 10px; padding: 40px 0 6px; }
+  .polwrap { list-style: none; transition: transform 0.35s ease; position: relative; }
+  .polwrap:nth-child(1) { transform: rotate(-3.4deg) translateY(4px); }
+  .polwrap:nth-child(2) { transform: rotate(2.3deg) translateY(-6px); }
+  .polwrap:nth-child(3) { transform: rotate(-1.7deg) translateY(8px); }
+  .polwrap:nth-child(4) { transform: rotate(3deg) translateY(-2px); }
+  @media (hover: hover) and (pointer: fine) {
+    .polwrap:hover { transform: rotate(0deg) translateY(-6px); z-index: 5; }
+  }
+
+  .pol {
+    display: block; background: none; border: 0; padding: 0; cursor: pointer;
+    font: inherit; text-align: left;
+    width: clamp(158px, 42vw, 216px); aspect-ratio: 216 / 258;
+    position: relative; perspective: 1000px;
+  }
+  .pol:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+  .pol__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
+  .pol.is-flipped .pol__inner { transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: reduce) { .pol__inner { transition: none; } }
+
+  .pol__face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: #ffffff; box-shadow: 0 10px 26px rgba(17, 17, 19, 0.16);
+  }
+  html[data-theme="dark"] .pol__face { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .pol__face { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); } }
+
+  .pol__front { transform: rotateY(0deg); padding: 10px 10px 0; }
+  .pol__img { aspect-ratio: 1; background: #ececef; display: grid; place-items: center; overflow: hidden; }
+  .pol__img svg { width: 58%; height: auto; display: block; }
+  .pol__label { height: 17%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; color: #1b1b1e; }
+
+  .pol__back { transform: rotateY(180deg); padding: 16px 15px; color: #3c3c41; font-size: 0.82rem; line-height: 1.5; overflow-y: auto; }
+  .pol__back strong { display: block; color: #1b1b1e; font-weight: 700; margin-bottom: 7px; font-size: 0.9rem; }
+  @media (max-width: 420px) { .pol__back { font-size: 0.74rem; padding: 12px; } }
+
+  .pols-hint { margin-top: 18px; text-align: center; font-size: 0.8rem; color: var(--soft); }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 120px; border-top: 1px solid var(--hairline); padding: 28px 0 46px; }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; color: var(--soft); font-size: 0.85rem; }
+  .foot a { color: var(--ink); text-decoration: none; font-weight: 700; }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  html.anim .reveal { opacity: 0; }
+
+  @media (max-width: 640px) {
+    .skill { grid-template-columns: 40px 1fr; row-gap: 8px; }
+    .skill__desc { grid-column: 2; }
+    .sec { padding-top: 76px; }
+  }
+</style>
+</head>
+<body>
+
+  <a class="brand" href="/">Danny Barnes</a>
+  <button class="theme" id="themeBtn" type="button">Dark</button>
+
+  <header class="intro wrap">
+    <h1 class="reveal">I've spent the last decade making complex products feel simple — with motion doing a lot of the explaining.</h1>
+    <p class="reveal">Banking, insurance, food, travel. Based in London — currently designing Priority Pass at Collinson, and running Gluten Free Scanner, which started as a side project and is now used worldwide.</p>
+  </header>
+
+  <main class="wrap">
+
+    <section class="sec" aria-labelledby="approach">
+      <p class="sec__label reveal" id="approach">Approach</p>
+      <div class="prose">
+        <p class="reveal">I start in the problem, not the UI. Research, journey mapping and quick prototypes get me to the real question fast — then I design the answer at high fidelity, with <strong>motion considered from the first frame</strong> rather than added at the end.</p>
+        <p class="reveal">And I build. Prototypes in code, Figma plugins for the team, whole products with <strong>AI in the loop</strong>. The distance between designing a thing and shipping it has never been shorter — I like working in that gap.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="cover">
+      <p class="sec__label reveal" id="cover">What I cover</p>
+      <ul class="skills">
+        <li class="skill reveal" data-pv="vg1">
+          <span class="skill__num">01</span>
+          <h2 class="skill__name">Product design</h2>
+          <p class="skill__desc">End to end — research, flows, high-fidelity UI, ship.</p>
+        </li>
+        <li class="skill reveal" data-pv="vg2">
+          <span class="skill__num">02</span>
+          <h2 class="skill__name">Interaction &amp; motion</h2>
+          <p class="skill__desc">Interfaces that explain themselves through movement.</p>
+        </li>
+        <li class="skill reveal" data-pv="vg3">
+          <span class="skill__num">03</span>
+          <h2 class="skill__name">Design systems</h2>
+          <p class="skill__desc">Tokens, components and motion guidelines teams actually use.</p>
+        </li>
+        <li class="skill reveal" data-pv="vg4">
+          <span class="skill__num">04</span>
+          <h2 class="skill__name">Prototyping</h2>
+          <p class="skill__desc">In Figma and in code — real enough to test, fast enough to throw away.</p>
+        </li>
+        <li class="skill reveal" data-pv="vg5">
+          <span class="skill__num">05</span>
+          <h2 class="skill__name">Building with AI</h2>
+          <p class="skill__desc">Designing and shipping real products with AI in the loop — this site included.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="outside">
+      <p class="sec__label reveal" id="outside">Outside of design</p>
+      <ul class="pols">
+        <li class="polwrap reveal">
+          <button class="pol" type="button" aria-expanded="false" aria-label="Music — flip the polaroid to read more">
+            <span class="pol__inner">
+              <span class="pol__face pol__front">
+                <span class="pol__img" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#8d8d93" stroke-width="4" stroke-linecap="round">
+                      <line x1="14" y1="42" x2="14" y2="58" /><line x1="26" y1="32" x2="26" y2="68" />
+                      <line x1="38" y1="22" x2="38" y2="78" /><line x1="50" y1="38" x2="50" y2="62" />
+                      <line x1="62" y1="28" x2="62" y2="72" /><line x1="74" y1="40" x2="74" y2="60" />
+                      <line x1="86" y1="46" x2="86" y2="54" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="pol__label">Music</span>
+              </span>
+              <span class="pol__face pol__back">
+                <strong>Music</strong>
+                I write and record song sketches — there are dozens, most unfinished on purpose. Right now I'm building a little machine that collages them into new arrangements.
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="polwrap reveal">
+          <button class="pol" type="button" aria-expanded="false" aria-label="Photography — flip the polaroid to read more">
+            <span class="pol__inner">
+              <span class="pol__face pol__front">
+                <span class="pol__img" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#8d8d93" stroke-width="4">
+                      <circle cx="50" cy="50" r="34" /><circle cx="50" cy="50" r="16" />
+                      <circle cx="62" cy="38" r="4" fill="#8d8d93" stroke="none" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="pol__label">Photography</span>
+              </span>
+              <span class="pol__face pol__back">
+                <strong>Photography</strong>
+                I always have a camera on me. A proper home for the photos is on its way — a rebuild of dannybarnes.photo is in the works.
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="polwrap reveal">
+          <button class="pol" type="button" aria-expanded="false" aria-label="Animation — flip the polaroid to read more">
+            <span class="pol__inner">
+              <span class="pol__face pol__front">
+                <span class="pol__img" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#8d8d93" stroke-width="4">
+                      <circle cx="18" cy="74" r="9" opacity="0.25" />
+                      <circle cx="34" cy="48" r="9" opacity="0.45" />
+                      <circle cx="54" cy="32" r="9" opacity="0.65" />
+                      <circle cx="76" cy="30" r="9" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="pol__label">Animation</span>
+              </span>
+              <span class="pol__face pol__back">
+                <strong>Animation</strong>
+                Motion for its own sake — loops, type, little experiments that never need a client sign-off. The same muscle as the day job, pointed at play.
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="polwrap reveal">
+          <button class="pol" type="button" aria-expanded="false" aria-label="3D — flip the polaroid to read more">
+            <span class="pol__inner">
+              <span class="pol__face pol__front">
+                <span class="pol__img" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#8d8d93" stroke-width="4" stroke-linejoin="round">
+                      <path d="M50 16 L82 34 L82 66 L50 84 L18 66 L18 34 Z" />
+                      <path d="M18 34 L50 52 L82 34" />
+                      <line x1="50" y1="52" x2="50" y2="84" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="pol__label">3D</span>
+              </span>
+              <span class="pol__face pol__back">
+                <strong>3D</strong>
+                Currently rebuilding my flat in Three.js to see which furniture fits. It's also a training ground for the 3D work coming to this site.
+              </span>
+            </span>
+          </button>
+        </li>
+      </ul>
+      <p class="pols-hint reveal">Click a polaroid.</p>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <span>Danny Barnes — Product Designer, London</span>
+      <span><a href="/">Back to the timeline</a></span>
+      <span>Designed and built by me, with Claude Code.</span>
+    </div>
+  </footer>
+
+  <!-- Hover preview card: follows the cursor on desktop; descriptions stay in the rows everywhere else. -->
+  <div id="pv" aria-hidden="true">
+    <div class="vg" id="vg1"><div class="v-flow"><i></i><i></i><i></i></div></div>
+    <div class="vg" id="vg2"><div class="v-spring"><i></i></div></div>
+    <div class="vg" id="vg3"><div class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="vg" id="vg4"><div class="v-proto"><span class="bar"></span><span class="cur"></span></div></div>
+    <div class="vg" id="vg5"><div class="v-ai"><span>make</span><span>it</span><span>feel</span><span>alive</span><i></i></div></div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+/* ---------- Theme toggle (same behaviour as the timeline page) ---------- */
+(function theme() {
+  const btn = document.getElementById('themeBtn');
+  const effective = () =>
+    document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('db-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+
+/* ---------- Polaroid flip ---------- */
+document.querySelectorAll('.pol').forEach(pol => {
+  pol.addEventListener('click', () => {
+    const flipped = pol.classList.toggle('is-flipped');
+    pol.setAttribute('aria-expanded', flipped);
+  });
+});
+
+/* ---------- Motion ---------- */
+window.addEventListener('load', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) {
+    document.documentElement.classList.remove('anim');
+    return; // fully readable static page
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  gsap.set('.reveal', { y: 18 });
+
+  gsap.to('.intro .reveal', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
+
+  document.querySelectorAll('.sec').forEach(sec => {
+    gsap.to(sec.querySelectorAll('.reveal'), {
+      opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: 'power3.out',
+      clearProps: 'transform', // hand transforms back to the CSS (polaroid scatter + hover)
+      scrollTrigger: { trigger: sec, start: 'top 80%' }
+    });
+  });
+
+  /* Cursor-following skill previews — desktop pointers only. */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const pv = document.getElementById('pv');
+  if (fine && pv) {
+    const xTo = gsap.quickTo(pv, 'x', { duration: 0.35, ease: 'power3' });
+    const yTo = gsap.quickTo(pv, 'y', { duration: 0.35, ease: 'power3' });
+    window.addEventListener('mousemove', e => {
+      xTo(Math.min(e.clientX + 26, window.innerWidth - 216));
+      yTo(Math.min(Math.max(e.clientY - 66, 12), window.innerHeight - 148));
+    });
+    document.querySelectorAll('.skill').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        pv.querySelectorAll('.vg').forEach(v => v.classList.remove('is-on'));
+        const vg = document.getElementById(row.dataset.pv);
+        if (vg) vg.classList.add('is-on');
+        pv.classList.add('is-live');
+      });
+      row.addEventListener('mouseleave', () => pv.classList.remove('is-live'));
+    });
+  }
+});
+</script>
+</body>
+</html>
